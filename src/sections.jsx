@@ -63,6 +63,38 @@ function ProjectIcon({ p }) {
 const statusText = (p) => p.statusLabel || STATUS_LABEL[p.status];
 
 /* ── Projects ─────────────────────────────────────────────────────────────*/
+const FEATURED = ["stockmarket", "casino", "notely"];
+
+function FeaturedProjects({ onOpen }) {
+  const featured = FEATURED.map(id => PROJECTS.find(p => p.id === id)).filter(p => p?.gallery?.length);
+  return (
+    <div className="featured-projects" aria-label="Selected projects">
+      {featured.map((p, i) => {
+        const shot = p.gallery[i === 0 && p.gallery.length > 1 ? 1 : 0];
+        return (
+          <article className={"feature-project glossy" + (i === 0 ? " feature-lead" : "")} key={p.id}>
+            <div className="feature-titlebar"><span>{p.file}</span><time>{p.years}</time></div>
+            <figure className="feature-image">
+              <img src={i === 0 ? shot.src : shot.thumb} alt={shot.alt} width={shot.w} height={shot.h}
+                loading="lazy" decoding="async" />
+              <figcaption>{shot.cap}</figcaption>
+            </figure>
+            <div className="feature-copy">
+              <p className="feature-meta">{p.platform.slice(0, 2).join(" · ")}</p>
+              <h3>{p.name}</h3>
+              <p>{p.blurb}</p>
+              <div className="feature-links">
+                <a href={"#project/" + p.id} onClick={e => { e.preventDefault(); onOpen(p.id); }} aria-haspopup="dialog">Project details ›</a>
+                {p.links.find(l => l.kind === "github") && <a href={p.links.find(l => l.kind === "github").href}>Source code</a>}
+              </div>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  );
+}
+
 export function ProjectsSection({ onOpen }) {
   const live = React.useContext(LiveContext);
   const [cat, setCat] = useStateX("all");
@@ -74,6 +106,8 @@ export function ProjectsSection({ onOpen }) {
     <section id="projects" className="section wrap" aria-labelledby="projects-h">
       <SecHead id="projects-h" icon="projects" gel={GELS.projects} label="things i've made" title="projects"
         count={`${PROJECTS.length} projects · ${released} released`} />
+      <FeaturedProjects onOpen={onOpen} />
+      <h3 className="catalog-title">All projects</h3>
       <div className="ptabs" role="group" aria-label="Filter projects">
         {CATEGORIES.map(c => {
           const n = c.id === "all" ? PROJECTS.length : PROJECTS.filter(p => p.cat === c.id).length;
@@ -94,7 +128,7 @@ export function ProjectsSection({ onOpen }) {
                 <ProjectIcon p={pr} />
                 <div style={{ minWidth:0 }}>
                   <h3 className="nm">
-                    <button className="pcard-open" onClick={()=>onOpen(pr.id)} aria-haspopup="dialog">{pr.name}</button>
+                    <a className="pcard-open" href={"#project/" + pr.id} onClick={e => { e.preventDefault(); onOpen(pr.id); }} aria-haspopup="dialog">{pr.name}</a>
                   </h3>
                   <div className="sub">{pr.file} · {pr.years}</div>
                 </div>
