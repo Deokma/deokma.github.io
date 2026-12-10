@@ -170,15 +170,15 @@ export function Hero({ onJump }) {
         </div>
         <div className="hero-main">
           <p className="ey">welcome to my corner of the web_</p>
-          <h1>hi, i'm <span className="cur">deokma</span><span className="caret" aria-hidden="true">_</span></h1>
+          <h1>hi, i'm <span className="cur">deokma</span></h1>
           <p className="lede">{ABOUT.lede}</p>
           <ul className="hero-chips" aria-label="Skills">
             {ABOUT.skills.map(t=>(<li key={t} className="pill">{t}</li>))}
           </ul>
           <HeroStats />
           <div className="hero-cta">
-            <a className="aqua" href="#projects" onClick={(e)=>{e.preventDefault();onJump("projects");}}>&gt;&gt; explore projects</a>
-            <a className="aqua ghost" href="#notes" onClick={(e)=>{e.preventDefault();onJump("notes");}}>_ release notes</a>
+            <a className="aqua" href="#projects" onClick={(e)=>{e.preventDefault();onJump("projects");}}>Browse projects</a>
+            <a className="aqua ghost" href="#notes" onClick={(e)=>{e.preventDefault();onJump("notes");}}>Release notes</a>
           </div>
           <p className="hero-find">
             <span>find me on</span>
@@ -231,7 +231,7 @@ export function Footer() {
       <div className="taskbar">
         <span className="tb-start">
           <span className="gel sm" style={{ "--gel":GELS.about }} aria-hidden="true">{Glyph.globe}</span>
-          <span><b>deokma.web</b> — built with care for a future that never happened. © 2020–2026</span>
+          <span><b>deokma.web</b> · personal homepage · 2020–2026</span>
         </span>
         <span className="tb-tray">
           <a className="tb-src" href={PROFILES.source} target="_blank" rel="noopener">source</a>
