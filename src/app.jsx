@@ -1,8 +1,9 @@
 /* app.jsx — deokma.web shell: sky, preloader, nav scroll-spy, sections */
 import React, { useState, useEffect, useCallback } from "react";
-import { Nav, Hero, SystemLog, Footer, Preloader, Sky, shouldBoot } from "./shell.jsx";
+import { Nav, Hero, SystemLog, Footer, Sky } from "./shell.jsx";
 import { ProjectsSection, ProjectModal, GallerySection, NotesSection, LinksSection, Jukebox } from "./sections.jsx";
 import { LiveContext, useLiveModrinth } from "./live.jsx";
+import { PROJECTS } from "./data.jsx";
 
 /* ── Scroll spy ───────────────────────────────────────────────────────────*/
 const SECTIONS = ["top","projects","gallery","notes","links"];
@@ -35,12 +36,13 @@ function useScrollSpy(ids, ready) {
 const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 function Site() {
-  const [ready, setReady] = useState(() => !shouldBoot()); // preloader done
-  const [lit, setLit] = useState(false);       // rise-in animation
-  const [noAnim, setNoAnim] = useState(false); // hard-visible fallback
-  const [project, setProject] = useState(null);
+  const projectFromHash = () => {
+    const id = location.hash.slice(1).replace(/^project\//, "");
+    return location.hash.startsWith("#project/") && PROJECTS.some(p => p.id === id) ? id : null;
+  };
+  const [project, setProject] = useState(projectFromHash);
   const live = useLiveModrinth();
-  const active = useScrollSpy(SECTIONS, ready);
+  const active = useScrollSpy(SECTIONS, true);
 
   const jump = useCallback((id, smooth = true) => {
     const el = id === "top" ? null : document.getElementById(id);
@@ -60,46 +62,55 @@ function Site() {
   }, []);
 
   useEffect(() => {
-    if (!ready) return;
-    const a = setTimeout(()=>setLit(true), 60);
-    // Timers fire even when the compositor is frozen (backgrounded tab) — force
-    // content visible after the entrance would have finished, so it can never
-    // get stuck mid-transition.
-    const b = setTimeout(()=>setNoAnim(true), 1100);
-    // deep links (#projects etc.): content is rendered by script, so scroll once it exists
     const id = location.hash.slice(1);
     if (SECTIONS.includes(id)) jump(id, false);
-    return () => { clearTimeout(a); clearTimeout(b); };
-  }, [ready]);
+  }, [jump]);
+
+  useEffect(() => {
+    const sync = () => setProject(projectFromHash());
+    window.addEventListener("hashchange", sync);
+    return () => window.removeEventListener("hashchange", sync);
+  }, []);
+
+  const openProject = useCallback(id => {
+    if (!PROJECTS.some(p => p.id === id)) return;
+    history.replaceState(null, "", "#project/" + id);
+    setProject(id);
+  }, []);
+  const closeProject = useCallback(() => {
+    if (location.hash.startsWith("#project/")) history.replaceState(null, "", "#projects");
+    setProject(null);
+  }, []);
+
 
   return (
     <LiveContext.Provider value={live}>
-      <div id="site" className={(lit ? "lit" : "") + (noAnim ? " no-anim" : "")}>
+      <div id="site" className="lit no-anim">
         <a className="skip" href="#content">Skip to content</a>
         <Sky />
 
-        {ready && <Nav active={active} onJump={jump} />}
+        <Nav active={active} onJump={jump} />
 
         <main id="content" tabIndex={-1}>
           <Hero onJump={jump} />
 
-          {/* system.log terminal + jukebox row */}
+          <ProjectsSection onOpen={openProject} />
+
+          {/* The desktop widgets are secondary to the projects. */}
           <section className="wrap" style={{ paddingTop:14 }} aria-label="Latest activity">
             <div className="cols-2">
               <div className="rise d1"><SystemLog /></div>
-              <div className="rise d2"><Jukebox onOpen={setProject} /></div>
+              <div className="rise d2"><Jukebox onOpen={openProject} /></div>
             </div>
           </section>
 
-          <ProjectsSection onOpen={setProject} />
           <GallerySection />
           <NotesSection />
           <LinksSection />
           <Footer />
         </main>
 
-        {project && <ProjectModal id={project} onClose={()=>setProject(null)} />}
-        {!ready && <Preloader onDone={()=>setReady(true)} />}
+        {project && <ProjectModal key={project} id={project} onClose={closeProject} />}
       </div>
     </LiveContext.Provider>
   );
