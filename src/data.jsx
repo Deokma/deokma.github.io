@@ -27,7 +27,7 @@ export const ABOUT = {
   handle: "deokma",
   status: "online — tinkering",
   // From the GitHub profile README (github.com/Deokma/Deokma).
-  lede: "I'm Denis, a software engineer focused on C++, systems programming and secure software. In my spare time I build Minecraft mods in Java, mostly addons for Create and Charta, along with Android apps and 3D-printed electronics. This is where I keep them.",
+  lede: "I’m Denis, a C++ software engineer. Outside work I write Minecraft mods, port games to handhelds and build small electronics projects. This is my archive of released software, experiments and things I’m still working on.",
   skills: ["java", "c++", "fabric · neoforge · forge", "create addons", "information security"],
 };
 
