@@ -1,0 +1,64 @@
+name: PocketLibrary compatibility report
+description: Submit an observed result on a real handheld for review.
+title: "[PocketLibrary] Compatibility: "
+body:
+  - type: markdown
+    attributes:
+      value: Please submit only your own observations or clearly identified source evidence. Do not include ROM or BIOS downloads.
+  - type: input
+    id: implementation
+    attributes:
+      label: PocketLibrary game or implementation ID
+      description: Copy the game page URL or its ID.
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Exact handheld model
+    validations:
+      required: true
+  - type: input
+    id: firmware
+    attributes:
+      label: Firmware and version
+    validations:
+      required: true
+  - type: input
+    id: runtime
+    attributes:
+      label: Emulator, core or port version
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: Observed compatibility
+      options:
+        - Perfect
+        - Playable
+        - Limited
+        - Unplayable
+        - Unsupported
+        - Untested
+    validations:
+      required: true
+  - type: textarea
+    id: settings
+    attributes:
+      label: Configuration and observations
+      description: Resolution, settings, measured FPS if known, controls, audio and stability.
+    validations:
+      required: true
+  - type: input
+    id: date
+    attributes:
+      label: Test date
+      placeholder: YYYY-MM-DD
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence or source
+      description: Optional video, screenshots, original report or test methodology. No copyrighted game files.
