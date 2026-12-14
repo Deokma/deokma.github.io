@@ -15,3 +15,6 @@ First CI run passed: 1,545 live PortMaster records, six Python tests and 1,560 s
 
 ## Third iteration
 Added optional Wikidata platform catalog importer, six platform-to-core mappings with official docs, ScummVM freeware catalog, launch method filters, separate provenance, additional parser tests and CI snapshot caching. This does not establish game-specific compatibility. Live Wikidata import and frontend build need CI verification. ROMsFun not integrated; access and redistribution not verified.
+
+## Fourth iteration
+Third iteration CI passed: 1,545 PortMaster, 5,554 Wikidata records; 9 tests; 7,141 static pages. Added four console platforms, IndexedDB personal statuses/notes, backup/merge, library page, and alternate-release links using shared Wikidata entities; title-only suggestions explicitly remain unverified. New CI pending. No artwork or verified handheld test data introduced.
