@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import {activeReports,db,devices,link} from '../lib/data';
+import {resultLabel} from '../lib/compatibility';
+const gameByID=new Map(db.ports.map(p=>[p.id,p]));
+const ordered=[...activeReports].sort((a,b)=>b.reviewedAt.localeCompare(a.reviewedAt)||a.id.localeCompare(b.id));
+---
+<Base title="Compatibility reports — PocketLibrary">
+<div class="eyebrow">DATABASE / REVIEWED EVIDENCE</div><h1>Compatibility reports</h1>
+<p>Source-backed observations, not guarantees. Reports apply only to the listed game implementation, hardware, firmware and known version. Tests were performed by the cited authors, not by PocketLibrary.</p>
+<div class="stats"><div><strong>{ordered.length}</strong><span>Reviewed reports</span></div><div><strong>{new Set(ordered.map(r=>r.implementationId)).size}</strong><span>Implementations with evidence</span></div></div>
+<section class="panel"><h2>Evidence index</h2>{ordered.length===0?<p>No reviewed reports in this local build.</p>:<div class="evidence-table">{ordered.map(r=><article class="report"><div class="eyebrow">{r.confidence} · Reviewed {r.reviewedAt}</div><h3><a href={link('games/'+r.implementationId+'/')}>{gameByID.get(r.implementationId)?.title||r.implementationId}</a></h3><p>{devices.find(d=>d.id===r.device)?.name} · {r.firmware} {r.firmwareVersion||''}</p><span class={'badge compat-'+r.status}>{resultLabel[r.status]}</span><p>{r.observations}</p><a href={r.source}>Original report ↗</a></article>)}</div>}</section>
+<p><a class="primary" href="https://github.com/Deokma/deokma.github.io/issues/new/choose">Submit your own test ↗</a></p>
+</Base>
