@@ -33,6 +33,7 @@ jobs:
             pocketlibrary/data/snapshot.json
             pocketlibrary/data/wikidata-snapshot.json
             pocketlibrary/data/port-stats.json
+            pocketlibrary/data/image-refs.json
             pocketlibrary/public/artwork
           key: pocketlibrary-v1-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: pocketlibrary-v1-
@@ -51,6 +52,12 @@ jobs:
         if: github.event_name != 'pull_request'
         working-directory: pocketlibrary
         run: python scripts/sync_stats.py
+      - name: Index external cover and screenshot references
+        if: github.event_name != 'pull_request'
+        working-directory: pocketlibrary
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python scripts/sync_image_refs.py
       - name: Fetch reviewed artwork
         if: github.event_name != 'pull_request'
         working-directory: pocketlibrary
@@ -89,6 +96,7 @@ jobs:
             pocketlibrary/data/snapshot.json
             pocketlibrary/data/wikidata-snapshot.json
             pocketlibrary/data/port-stats.json
+            pocketlibrary/data/image-refs.json
             pocketlibrary/public/artwork
           key: pocketlibrary-v1-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Upload catalog preview
