@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "syncedAt": null,
+  "sourceStatus": "curated sample",
+  "ports": [
+    {
+      "id": "pm-2048.zip",
+      "title": "2048",
+      "provider": "PortMaster",
+      "kind": "port",
+      "genres": [
+        "puzzle"
+      ],
+      "ready": true,
+      "architectures": [
+        "aarch64",
+        "armhf"
+      ],
+      "requirements": [],
+      "runtimes": [],
+      "updated": null,
+      "source": "https://github.com/PortsMaster/PortMaster-New/tree/main/ports/2048",
+      "compatibility": "untested"
+    }
+  ]
+}
