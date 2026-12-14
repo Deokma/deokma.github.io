@@ -1,4 +1,4 @@
-export const launchLabels:Record<string,string> = {port:'Port package',recompilation:'ARM recompilation (reported)',emulation:'Emulation candidate',engine:'Engine recreation'};
+export const launchLabels:Record<string,string> = {port:'Port package',recompilation:'ARM recompilation (reported)',emulation:'Emulation candidate',engine:'Engine recreation',native:'Native ARM port',decompilation:'Native decompilation'};
 export const coreDocs:Record<string,string> = {
   Gambatte:'https://docs.libretro.com/library/gambatte/',
   mGBA:'https://docs.libretro.com/library/mgba/',
