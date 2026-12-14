@@ -1,5 +1,8 @@
 name: PocketLibrary build and sync
 on:
+  push:
+    branches: ['feature/pocketlibrary']
+    paths: ['pocketlibrary/**', '.github/workflows/pocketlibrary.yml']
   pull_request:
     paths: ['pocketlibrary/**', '.github/workflows/pocketlibrary.yml']
   workflow_dispatch:
@@ -7,6 +10,7 @@ on:
     - cron: '17 */6 * * *'
 permissions:
   contents: read
+  pages: read
 concurrency:
   group: pocketlibrary-${{ github.ref }}
   cancel-in-progress: false
