@@ -70,5 +70,41 @@
     "testedAt": null,
     "reviewedAt": "2026-12-14",
     "source": "https://github.com/TechProGabe/OpenCrossing-Anbernic/releases/tag/v0.4.0"
+  },
+  {
+    "implementationId": "gh-domekeeper",
+    "firmwareVersion": null,
+    "runtime": "Godot 4.3 / Westonpack",
+    "runtimeVersion": null,
+    "confidence": "developer",
+    "fpsMin": 28,
+    "fpsMax": 30,
+    "testedAt": null,
+    "reviewedAt": "2026-12-14",
+    "source": "https://github.com/crxssrazr93/domekeeper-portmaster",
+    "id": "dev-domekeeper-rg35xxh-knulli",
+    "device": "rg35xx-h",
+    "firmware": "KNULLI",
+    "status": "playable",
+    "settings": "Game version 5.0.8 reported; mining scene measurement only. Firmware version unspecified.",
+    "observations": "Maintainer reports full runs with audio and controls, 28–30 FPS during mining and 34 FPS at the dome."
+  },
+  {
+    "implementationId": "gh-domekeeper",
+    "firmwareVersion": null,
+    "runtime": "Godot 4.3 / Westonpack",
+    "runtimeVersion": "Initial release (exact version unknown)",
+    "confidence": "community",
+    "fpsMin": null,
+    "fpsMax": null,
+    "testedAt": null,
+    "reviewedAt": "2026-12-14",
+    "source": "https://github.com/crxssrazr93/domekeeper-portmaster",
+    "id": "community-domekeeper-rg40xxh-muos-first",
+    "device": "rg40xx-h",
+    "firmware": "muOS",
+    "status": "unplayable",
+    "settings": "Original tester settings unknown; subsequent port updates are documented.",
+    "observations": "Initial release reportedly ran slowly and froze when selecting a mode. Newer releases have fixes; no exact RG40XX H retest is documented in the cited README."
   }
 ]
