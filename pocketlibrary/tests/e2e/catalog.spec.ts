@@ -7,6 +7,7 @@ test('search, source filters, favorite and screenshots',async({page})=>{
   const errors:string[]=[];
   page.on('pageerror',e=>errors.push(e.message));
   await page.goto('/pocketlibrary/');
+  await expect(page).toHaveURL(/device=/);
   const search=page.getByRole('searchbox',{name:'Search catalog'});
   await expect(search).toBeVisible();
   await page.getByLabel('Source',{exact:true}).selectOption('PortMaster');
@@ -26,6 +27,8 @@ test('search, source filters, favorite and screenshots',async({page})=>{
 });
 test('personal collection survives refresh and supports backup',async({page})=>{
   await page.goto('/pocketlibrary/');
+  await expect(page).toHaveURL(/device=/);
+  await page.getByLabel('Source',{exact:true}).selectOption('PortMaster');
   await page.getByRole('searchbox',{name:'Search catalog'}).fill('2048');
   await page.locator('article.card').filter({has:page.getByRole('heading',{name:'2048',exact:true})}).getByRole('link').click();
   const status=page.getByLabel('Game status');
@@ -45,4 +48,9 @@ test('personal collection survives refresh and supports backup',async({page})=>{
   await page.getByRole('button',{name:'Export JSON'}).click();
   expect((await download).suggestedFilename()).toBe('pocketlibrary-backup.json');
   await page.screenshot({path:path.join(preview,'library-desktop.png')});
+  await page.getByRole('button',{name:'Remove 2048',exact:true}).click();
+  await expect(page.getByRole('link',{name:'2048',exact:true})).toHaveCount(0);
+  await page.locator('input[type=file]').setInputFiles({name:'backup.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({schema:1,favorites:[],entries:[{id:'pm-2048.zip',status:'installed',notes:'Restored note',updated:new Date().toISOString()}]}))});
+  await expect(page.getByText('Backup merged successfully.')).toBeVisible();
+  await expect(page.getByText('Restored note')).toBeVisible();
 });
