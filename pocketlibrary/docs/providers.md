@@ -27,3 +27,5 @@ https://www.scummvm.org/games/ — eleven manually curated freeware games, linke
 
 ## ROMsFun
 Not integrated: automated access and data reuse could not be verified. The application does not link to unauthorized ROM downloads. Open structured metadata is used instead.
+
+Expanded Wikidata platform mapping: PlayStation Q10677, PSP Q170325, Nintendo 64 Q184839 and Dreamcast Q184198, checked against their Wikidata entity pages. Core suggestions link to official Libretro docs and are not per-device test results.
