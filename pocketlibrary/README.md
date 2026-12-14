@@ -1,0 +1,33 @@
+# PocketLibrary
+
+A static game-port discovery catalog inside deokma.github.io. The initial scope is PortMaster, device/firmware selection, indexed search, favorites, individual static pages and transparent compatibility uncertainty.
+
+## Run locally
+
+Requires Node 22 and Python 3.11+.
+
+```sh
+cd pocketlibrary
+npm install
+python scripts/sync.py
+python -m unittest discover -s tests
+npm run check
+npm run build
+npm run dev
+```
+
+Use `python scripts/sync.py --offline` for a no-network sanity check. Without a prior snapshot, the build uses a single real curated seed (2048), not a simulated catalog. For a full catalog run the live sync first. Open the URL printed by Astro under /pocketlibrary/.
+
+Set BASE_PATH=/ and SITE_URL to deploy at a standalone domain root. The default is /pocketlibrary/ on deokma.github.io.
+
+## GitHub Pages
+
+This app is separate from the existing personal homepage. The workflow builds the catalog and overlays its dist directory into a staged copy of the existing tracked website. Existing source files are not rewritten. The Pages deployment job is disabled until the repository owner enables Actions as the Pages source and sets repository variable POCKETLIBRARY_DEPLOY to true. Run the workflow manually first; scheduled synchronization is every six hours. Do not enable it until the build artifact and existing homepage are reviewed. The first failed sync fails the workflow; after a valid snapshot exists a failed sync retains that snapshot and marks the source stale.
+
+## Data limitations
+
+PortMaster package records are not universal game identities. Do not merge titles across distinct releases. Compatibility remains untested, including on RG40XX H + muOS, until evidence is reviewed. Ready-to-run is the provider's flag, not a claim of free licensing or hardware compatibility. Only factual metadata is indexed. No images, proprietary files, descriptions or installation prose are copied. Source project pages contain original instructions.
+
+Favorites and device preferences currently use browser-local storage; they are not synchronized. No account is required.
+
+See docs/providers.md and docs/progress.md.
