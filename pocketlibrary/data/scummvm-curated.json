@@ -240,5 +240,357 @@
     "source": "https://www.scummvm.org/games/",
     "verifiedAt": "2026-12-14",
     "compatibility": "untested"
+  },
+  {
+    "id": "sv-god-of-thunder",
+    "title": "God of Thunder",
+    "provider": "ScummVM",
+    "kind": "engine",
+    "platform": null,
+    "year": null,
+    "development": "available",
+    "genres": [],
+    "ready": null,
+    "architectures": [],
+    "requirements": [
+      "Game data from official ScummVM download page"
+    ],
+    "runtimes": [
+      "ScummVM"
+    ],
+    "updated": null,
+    "source": "https://www.scummvm.org/games/",
+    "verifiedAt": "2026-12-14",
+    "compatibility": "untested"
+  },
+  {
+    "id": "sv-above-the-waves",
+    "title": "Above The Waves",
+    "provider": "ScummVM",
+    "kind": "engine",
+    "platform": null,
+    "year": null,
+    "development": "available",
+    "genres": [],
+    "ready": null,
+    "architectures": [],
+    "requirements": [
+      "Game data from official ScummVM download page"
+    ],
+    "runtimes": [
+      "ScummVM"
+    ],
+    "updated": null,
+    "source": "https://www.scummvm.org/games/",
+    "verifiedAt": "2026-12-14",
+    "compatibility": "untested"
+  },
+  {
+    "id": "sv-cubert-badbone",
+    "title": "Cubert Badbone, P.I.",
+    "provider": "ScummVM",
+    "kind": "engine",
+    "platform": null,
+    "year": null,
+    "development": "available",
+    "genres": [],
+    "ready": null,
+    "architectures": [],
+    "requirements": [
+      "Game data from official ScummVM download page"
+    ],
+    "runtimes": [
+      "ScummVM"
+    ],
+    "updated": null,
+    "source": "https://www.scummvm.org/games/",
+    "verifiedAt": "2026-12-14",
+    "compatibility": "untested"
+  },
+  {
+    "id": "sv-frasse",
+    "title": "Frasse and the Peas of Kejick",
+    "provider": "ScummVM",
+    "kind": "engine",
+    "platform": null,
+    "year": null,
+    "development": "available",
+    "genres": [],
+    "ready": null,
+    "architectures": [],
+    "requirements": [
+      "Game data from official ScummVM download page"
+    ],
+    "runtimes": [
+      "ScummVM"
+    ],
+    "updated": null,
+    "source": "https://www.scummvm.org/games/",
+    "verifiedAt": "2026-12-14",
+    "compatibility": "untested"
+  },
+  {
+    "id": "sv-full-moon",
+    "title": "Full Moon",
+    "provider": "ScummVM",
+    "kind": "engine",
+    "platform": null,
+    "year": null,
+    "development": "available",
+    "genres": [],
+    "ready": null,
+    "architectures": [],
+    "requirements": [
+      "Game data from official ScummVM download page"
+    ],
+    "runtimes": [
+      "ScummVM"
+    ],
+    "updated": null,
+    "source": "https://www.scummvm.org/games/",
+    "verifiedAt": "2026-12-14",
+    "compatibility": "untested"
+  },
+  {
+    "id": "sv-interview",
+    "title": "The Interview",
+    "provider": "ScummVM",
+    "kind": "engine",
+    "platform": null,
+    "year": null,
+    "development": "available",
+    "genres": [],
+    "ready": null,
+    "architectures": [],
+    "requirements": [
+      "Game data from official ScummVM download page"
+    ],
+    "runtimes": [
+      "ScummVM"
+    ],
+    "updated": null,
+    "source": "https://www.scummvm.org/games/",
+    "verifiedAt": "2026-12-14",
+    "compatibility": "untested"
+  },
+  {
+    "id": "sv-leptons-quest",
+    "title": "Lepton's Quest",
+    "provider": "ScummVM",
+    "kind": "engine",
+    "platform": null,
+    "year": null,
+    "development": "available",
+    "genres": [],
+    "ready": null,
+    "architectures": [],
+    "requirements": [
+      "Game data from official ScummVM download page"
+    ],
+    "runtimes": [
+      "ScummVM"
+    ],
+    "updated": null,
+    "source": "https://www.scummvm.org/games/",
+    "verifiedAt": "2026-12-14",
+    "compatibility": "untested"
+  },
+  {
+    "id": "sv-life-flashes-by",
+    "title": "Life Flashes By",
+    "provider": "ScummVM",
+    "kind": "engine",
+    "platform": null,
+    "year": null,
+    "development": "available",
+    "genres": [],
+    "ready": null,
+    "architectures": [],
+    "requirements": [
+      "Game data from official ScummVM download page"
+    ],
+    "runtimes": [
+      "ScummVM"
+    ],
+    "updated": null,
+    "source": "https://www.scummvm.org/games/",
+    "verifiedAt": "2026-12-14",
+    "compatibility": "untested"
+  },
+  {
+    "id": "sv-mandy-christmas",
+    "title": "Mandy Christmas Adventure",
+    "provider": "ScummVM",
+    "kind": "engine",
+    "platform": null,
+    "year": null,
+    "development": "available",
+    "genres": [],
+    "ready": null,
+    "architectures": [],
+    "requirements": [
+      "Game data from official ScummVM download page"
+    ],
+    "runtimes": [
+      "ScummVM"
+    ],
+    "updated": null,
+    "source": "https://www.scummvm.org/games/",
+    "verifiedAt": "2026-12-14",
+    "compatibility": "untested"
+  },
+  {
+    "id": "sv-nathans-second-chance",
+    "title": "Nathan's Second Chance",
+    "provider": "ScummVM",
+    "kind": "engine",
+    "platform": null,
+    "year": null,
+    "development": "available",
+    "genres": [],
+    "ready": null,
+    "architectures": [],
+    "requirements": [
+      "Game data from official ScummVM download page"
+    ],
+    "runtimes": [
+      "ScummVM"
+    ],
+    "updated": null,
+    "source": "https://www.scummvm.org/games/",
+    "verifiedAt": "2026-12-14",
+    "compatibility": "untested"
+  },
+  {
+    "id": "sv-out-of-order",
+    "title": "Out Of Order",
+    "provider": "ScummVM",
+    "kind": "engine",
+    "platform": null,
+    "year": null,
+    "development": "available",
+    "genres": [],
+    "ready": null,
+    "architectures": [],
+    "requirements": [
+      "Game data from official ScummVM download page"
+    ],
+    "runtimes": [
+      "ScummVM"
+    ],
+    "updated": null,
+    "source": "https://www.scummvm.org/games/",
+    "verifiedAt": "2026-12-14",
+    "compatibility": "untested"
+  },
+  {
+    "id": "sv-robins-rescue",
+    "title": "Robin's Rescue",
+    "provider": "ScummVM",
+    "kind": "engine",
+    "platform": null,
+    "year": null,
+    "development": "available",
+    "genres": [],
+    "ready": null,
+    "architectures": [],
+    "requirements": [
+      "Game data from official ScummVM download page"
+    ],
+    "runtimes": [
+      "ScummVM"
+    ],
+    "updated": null,
+    "source": "https://www.scummvm.org/games/",
+    "verifiedAt": "2026-12-14",
+    "compatibility": "untested"
+  },
+  {
+    "id": "sv-sam-max-flintlocked",
+    "title": "Sam and Max Flintlocked",
+    "provider": "ScummVM",
+    "kind": "engine",
+    "platform": null,
+    "year": null,
+    "development": "available",
+    "genres": [],
+    "ready": null,
+    "architectures": [],
+    "requirements": [
+      "Game data from official ScummVM download page"
+    ],
+    "runtimes": [
+      "ScummVM"
+    ],
+    "updated": null,
+    "source": "https://www.scummvm.org/games/",
+    "verifiedAt": "2026-12-14",
+    "compatibility": "untested"
+  },
+  {
+    "id": "sv-cruise-ship",
+    "title": "The Game That Takes Place on a Cruise Ship",
+    "provider": "ScummVM",
+    "kind": "engine",
+    "platform": null,
+    "year": null,
+    "development": "available",
+    "genres": [],
+    "ready": null,
+    "architectures": [],
+    "requirements": [
+      "Game data from official ScummVM download page"
+    ],
+    "runtimes": [
+      "ScummVM"
+    ],
+    "updated": null,
+    "source": "https://www.scummvm.org/games/",
+    "verifiedAt": "2026-12-14",
+    "compatibility": "untested"
+  },
+  {
+    "id": "sv-tremendous-corporation",
+    "title": "The Secret of Tremendous Corporation",
+    "provider": "ScummVM",
+    "kind": "engine",
+    "platform": null,
+    "year": null,
+    "development": "available",
+    "genres": [],
+    "ready": null,
+    "architectures": [],
+    "requirements": [
+      "Game data from official ScummVM download page"
+    ],
+    "runtimes": [
+      "ScummVM"
+    ],
+    "updated": null,
+    "source": "https://www.scummvm.org/games/",
+    "verifiedAt": "2026-12-14",
+    "compatibility": "untested"
+  },
+  {
+    "id": "sv-helga",
+    "title": "Helga Deep In Trouble",
+    "provider": "ScummVM",
+    "kind": "engine",
+    "platform": null,
+    "year": null,
+    "development": "available",
+    "genres": [],
+    "ready": null,
+    "architectures": [],
+    "requirements": [
+      "Game data from official ScummVM download page"
+    ],
+    "runtimes": [
+      "ScummVM"
+    ],
+    "updated": null,
+    "source": "https://www.scummvm.org/games/",
+    "verifiedAt": "2026-12-14",
+    "compatibility": "untested"
   }
 ]
