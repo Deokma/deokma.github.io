@@ -6,3 +6,7 @@ data/snapshot.json
 data/generated/
 
 data/wikidata-snapshot.json
+
+preview/
+playwright-report/
+test-results/
