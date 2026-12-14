@@ -5,5 +5,9 @@ export const coreDocs:Record<string,string> = {
   FCEUmm:'https://docs.libretro.com/library/fceumm/',
   Snes9x:'https://docs.libretro.com/library/snes9x/',
   'Genesis Plus GX':'https://docs.libretro.com/library/genesis_plus_gx/',
+  'PCSX ReARMed':'https://docs.libretro.com/library/pcsx_rearmed/',
+  PPSSPP:'https://docs.libretro.com/library/ppsspp/',
+  'Mupen64Plus-Next':'https://docs.libretro.com/library/mupen64plus/',
+  Flycast:'https://docs.libretro.com/library/flycast/',
   ScummVM:'https://docs.scummvm.org/en/latest/'
 };
