@@ -1,0 +1,20 @@
+[
+  {
+    "id": "community-chains-olympus-rg40xxv-knulli",
+    "implementationId": "wd-q1341921-q170325",
+    "device": "rg40xx-v",
+    "firmware": "KNULLI",
+    "firmwareVersion": null,
+    "runtime": "PPSSPP",
+    "runtimeVersion": null,
+    "status": "limited",
+    "confidence": "community",
+    "fpsMin": 15,
+    "fpsMax": 20,
+    "settings": "1× PSP rendering, frame skip 2 (number of frames), emulated CPU clock 150 MHz.",
+    "observations": "Reporter observed 15–20 FPS with audio problems. Test duration and game region were not specified.",
+    "testedAt": null,
+    "reviewedAt": "2026-12-14",
+    "source": "https://www.reddit.com/r/ANBERNIC/comments/1fkztb1/universal_pppsspp_configuration_for_unmatched/"
+  }
+]
