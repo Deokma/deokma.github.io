@@ -12,6 +12,12 @@ PLATFORMS = {
     "Q170325": ("PlayStation Portable", "PPSSPP"),
     "Q184839": ("Nintendo 64", "Mupen64Plus-Next"),
     "Q184198": ("Dreamcast", "Flycast"),
+    "Q170323": ("Nintendo DS", "melonDS"),
+    "Q200912": ("Sega Saturn", "Yabause"),
+    "Q751719": ("Game Gear", "Genesis Plus GX"),
+    "Q206261": ("Atari 2600", "Stella"),
+    "Q1977455": ("Neo Geo Pocket Color", "Beetle NeoPop"),
+    "Q1057377": ("PC Engine / TurboGrafx-16", "Beetle PCE Fast"),
 }
 ENDPOINT = "https://query.wikidata.org/sparql"
 QUERY = """SELECT DISTINCT ?game ?platform ?title WHERE {
