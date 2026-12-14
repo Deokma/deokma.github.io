@@ -28,3 +28,6 @@ Added compatibility evidence directory, device-specific report lists, reported-p
 
 ## Sixth iteration
 Run 49305329349 completed successfully including browser smoke tests and screenshot artifact. Added Dome Keeper as an independent project and two source-backed reports (one historical RG40XX H + muOS failure, not assumed current). Added licensed SuperTuxKart JPEG screenshot. Implemented five static JSON endpoints, API documentation, web manifest, and bounded scoped service-worker cache with offline fallback and browser tests. The cache covers visited pages and requested assets, not all game pages. Latest changes require CI confirmation.
+
+## Seventh iteration
+181 named OldBits entries (27 available, 135 announced, 10 in development, 9 early access), 27 ScummVM named downloads, 40 device profiles, 16 Wikidata platforms configured, five independent projects, 23 historical compatibility reports in the source file, two additional licensed screenshot references. Added upstream download count sync and sorting, platform directory and API metadata. Final live counts depend on the next successful sync; test status pending.
