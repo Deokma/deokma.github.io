@@ -71,5 +71,35 @@
     "updated": null,
     "verifiedAt": "2026-12-14",
     "compatibility": "untested"
+  },
+  {
+    "id": "gh-domekeeper",
+    "title": "Dome Keeper",
+    "kind": "native",
+    "platform": "PC",
+    "year": 2022,
+    "development": "available",
+    "architectures": [
+      "aarch64",
+      "x86_64"
+    ],
+    "requirements": [
+      "Legitimately acquired Steam game data (domekeeper.pck)",
+      "1 GB RAM recommended"
+    ],
+    "runtimes": [
+      "Godot 4.3",
+      "Westonpack"
+    ],
+    "source": "https://github.com/crxssrazr93/domekeeper-portmaster",
+    "provider": "Independent GitHub",
+    "genres": [
+      "action",
+      "strategy"
+    ],
+    "ready": false,
+    "updated": null,
+    "verifiedAt": "2026-12-14",
+    "compatibility": "untested"
   }
 ]
