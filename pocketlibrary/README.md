@@ -34,3 +34,5 @@ Favorites and device preferences currently use browser-local storage; they are n
 See docs/providers.md and docs/progress.md.
 
 Wikidata integration imports English game labels and original platform associations under CC0; it does not claim emulator or device compatibility. The optional sync can fail without affecting PortMaster. ScummVM freeware entries are manually curated from its official downloads page.
+
+Personal library: open any game to save wishlist/installed/playing/completed state and notes in IndexedDB. The My library page includes existing LocalStorage favorites and supports JSON export and non-destructive merge import. Same Wikidata game IDs expose other platform listings; title matches across providers are suggestions only.
