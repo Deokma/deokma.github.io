@@ -33,6 +33,7 @@ jobs:
           path: |
             pocketlibrary/data/snapshot.json
             pocketlibrary/data/wikidata-snapshot.json
+            pocketlibrary/data/port-stats.json
             pocketlibrary/public/artwork
           key: pocketlibrary-v1-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: pocketlibrary-v1-
@@ -47,6 +48,10 @@ jobs:
         if: github.event_name != 'pull_request'
         working-directory: pocketlibrary
         run: python scripts/sync_wikidata.py
+      - name: Synchronize PortMaster download counters
+        if: github.event_name != 'pull_request'
+        working-directory: pocketlibrary
+        run: python scripts/sync_stats.py
       - name: Fetch reviewed artwork
         if: github.event_name != 'pull_request'
         working-directory: pocketlibrary
@@ -61,6 +66,7 @@ jobs:
           npm run build
           test -f dist/index.html
           test -f dist/devices/index.html
+          test -f dist/platforms/index.html
       - name: Install Chromium for browser tests
         working-directory: pocketlibrary
         run: npx playwright install --with-deps chromium
@@ -83,6 +89,7 @@ jobs:
           path: |
             pocketlibrary/data/snapshot.json
             pocketlibrary/data/wikidata-snapshot.json
+            pocketlibrary/data/port-stats.json
             pocketlibrary/public/artwork
           key: pocketlibrary-v1-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Upload catalog preview
