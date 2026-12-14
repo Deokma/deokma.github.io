@@ -1,8 +1,7 @@
 name: PocketLibrary build and sync
 on:
   push:
-    branches: ['feature/pocketlibrary']
-    paths: ['pocketlibrary/**', '.github/workflows/pocketlibrary.yml']
+    branches: ['master', 'feature/pocketlibrary']
   pull_request:
     paths: ['pocketlibrary/**', '.github/workflows/pocketlibrary.yml']
   workflow_dispatch:
@@ -98,8 +97,11 @@ jobs:
           name: pocketlibrary-preview
           path: pocketlibrary/dist
       - name: Assemble existing site and catalog
-        if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request' && vars.POCKETLIBRARY_DEPLOY == 'true'
+        if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
         run: |
+          # Do not publish the offline seed if the first production sync failed.
+          test -f pocketlibrary/data/snapshot.json
+          test -f pocketlibrary/data/wikidata-snapshot.json
           mkdir -p "${RUNNER_TEMP}/pages"
           git archive HEAD | tar -x -C "${RUNNER_TEMP}/pages"
           rm -rf "${RUNNER_TEMP}/pages/pocketlibrary" "${RUNNER_TEMP}/pages/.github"
@@ -110,15 +112,15 @@ jobs:
           test -f "${RUNNER_TEMP}/pages/pocketlibrary/index.html"
           test "$(du -sb "${RUNNER_TEMP}/pages" | cut -f1)" -lt 1000000000
       - name: Configure Pages
-        if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request' && vars.POCKETLIBRARY_DEPLOY == 'true'
+        if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
         uses: actions/configure-pages@v5
       - name: Upload complete Pages artifact
-        if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request' && vars.POCKETLIBRARY_DEPLOY == 'true'
+        if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
         with:
           path: ${{ runner.temp }}/pages
   deploy:
-    if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request' && vars.POCKETLIBRARY_DEPLOY == 'true'
+    if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-24.04
     permissions:
