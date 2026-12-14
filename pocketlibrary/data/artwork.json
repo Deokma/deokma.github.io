@@ -25,5 +25,23 @@
     "license": "GPL-3.0-or-later / CC BY-SA 3.0",
     "licenseUrl": "https://commons.wikimedia.org/wiki/File:SuperTuxKart_0.8_screenshot.jpg",
     "extension": "jpg"
+  },
+  {
+    "id": "pm-neverball.zip",
+    "title": "Neverball",
+    "file": "Neverball Gameplay Screenshot 1.png",
+    "author": "Maxi123ID",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "extension": "png"
+  },
+  {
+    "id": "pm-minetest.zip",
+    "title": "Luanti / Minetest",
+    "file": "Minetest - Screenshot2.png",
+    "author": "AirSThib",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "extension": "png"
   }
 ]
