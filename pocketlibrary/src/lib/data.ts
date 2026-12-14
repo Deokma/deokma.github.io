@@ -34,7 +34,7 @@ export const db={...raw,ports:[...portmaster,...curated,...scummvm,...wikidata,.
 export const developmentLabel:Record<Development,string>={available:'Listed available','early-access':'Early access','in-development':'In development',announced:'Announced',unknown:'Status not specified'};
 const ids=new Set<string>();
 for(const p of db.ports){
-  const validSource=p.provider==='PortMaster'?/^pm-[a-z0-9][a-z0-9._-]*\.zip$/.test(p.id)&&p.source.startsWith('https://portmaster.games/port/?name='):p.provider==='OldBits Hub'? /^ob-[a-z0-9-]+$/.test(p.id)&&p.source==='https://oldbits.net/games/'+p.id.slice(3)
+  const validSource=p.provider==='PortMaster'?/^pm-[a-z0-9][a-z0-9._-]*\.zip$/.test(p.id)&&p.source.startsWith('https://portmaster.games/port/?name='):p.provider==='OldBits Hub'? /^ob-[a-z0-9-]+$/.test(p.id)&&(p.source==='https://oldbits.net/games/'+p.id.slice(3)||p.source==='https://oldbits.net/catalog')
     :p.provider==='ScummVM'? /^sv-[a-z0-9-]+$/.test(p.id)&&p.source==='https://www.scummvm.org/games/'
     :p.provider==='Independent GitHub'? /^gh-[a-z0-9-]+$/.test(p.id)&&/^https:\/\/github\.com\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(p.source)
     :p.provider==='Wikidata'&&/^wd-q[1-9][0-9]*-q[1-9][0-9]*$/.test(p.id)&&p.source==='https://www.wikidata.org/wiki/'+p.id.split('-')[1].toUpperCase();
