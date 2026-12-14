@@ -38,3 +38,6 @@ Wikidata integration imports English game labels and original platform associati
 Personal library: open any game to save wishlist/installed/playing/completed state and notes in IndexedDB. The My library page includes existing LocalStorage favorites and supports JSON export and non-destructive merge import. Same Wikidata game IDs expose other platform listings; title matches across providers are suggestions only.
 
 Run `python scripts/sync_artwork.py` before building to fetch the reviewed screenshot assets. When unavailable, the app uses fallback tiles. Image credits are on detail pages. Compatibility reports live in `data/compatibility.json` and are manually reviewed; results are specific to device and firmware and conflicts are surfaced.
+
+### Static API and offline preview
+Open `/pocketlibrary/api/` for versioned JSON endpoints. The production build registers a scoped service worker, caches recently visited pages and same-origin static assets, and shows a fallback for uncached pages while offline. This does not download the entire catalog for offline use. Use `npm run build` then `npm run preview` to test; development mode does not register it. Browser tests: `npx playwright install chromium` then `npm run test:e2e`.
