@@ -1,0 +1,8 @@
+---
+import Base from '../layouts/Base.astro';
+import {db,link,developmentLabel} from '../lib/data';
+const records=db.ports.filter(p=>['announced','in-development','early-access'].includes(p.development)).sort((a,b)=>a.title.localeCompare(b.title));
+---
+<Base title="Upcoming ports — PocketLibrary"><div class="eyebrow">TRACKER / DEVELOPMENT</div><h1>Upcoming &amp; early access</h1><p>Provider-reported development status. No predicted release dates or assumed playability.</p>
+<div class="grid">{records.map(p=><a class="panel device" href={link('games/'+p.id+'/')}><div class="eyebrow">{p.provider} · {p.platform||'Platform unspecified'}</div><h2>{p.title}</h2><span class="badge">{developmentLabel[p.development]}</span><p>Source checked: {p.verifiedAt?.slice(0,10)||'Unknown'}</p></a>)}</div>
+</Base>
