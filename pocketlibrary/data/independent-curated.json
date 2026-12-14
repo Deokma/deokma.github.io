@@ -105,7 +105,7 @@
   {
     "id": "gh-horizon-muos",
     "title": "Horizon (Minecraft client)",
-    "kind": "engine",
+    "kind": "native",
     "platform": "PC",
     "year": null,
     "development": "available",
