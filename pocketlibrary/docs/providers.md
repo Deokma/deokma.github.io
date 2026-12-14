@@ -18,3 +18,12 @@ Libretro, ScummVM, Homebrew Hub, itch.io, independent projects and game metadata
 
 ## Artwork
 Not imported until the applicable rights and redistribution terms are established. The UI uses typographic fallback tiles, not generated game screenshots.
+
+## Wikidata (CC0)
+https://www.wikidata.org/wiki/Wikidata:Licensing; https://query.wikidata.org/sparql. Structured platform statements and English titles only, six console platforms, distinct game/platform IDs. One bounded query per scheduled build; no credentials. The snapshot is optional and a failed request cannot remove a previous valid snapshot. Direct instance-of video game only; not exhaustive. Core suggestions reference official Libretro documentation, not a firmware availability claim.
+
+## ScummVM
+https://www.scummvm.org/games/ — eleven manually curated freeware games, linked to the official distribution page, no binaries mirrored. The compatibility list https://www.scummvm.org/compatibility/ refers to ScummVM itself, not individual handhelds. Bulk import not implemented.
+
+## ROMsFun
+Not integrated: automated access and data reuse could not be verified. The application does not link to unauthorized ROM downloads. Open structured metadata is used instead.
