@@ -1,0 +1,20 @@
+[
+  {
+    "id": "pm-openttd.zip",
+    "title": "OpenTTD",
+    "file": "Openttd ulysse.png",
+    "author": "Ulyssedu45",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "extension": "png"
+  },
+  {
+    "id": "pm-supertux.zip",
+    "title": "SuperTux",
+    "file": "SuperTux 0.4.0.png",
+    "author": "SuperTux Development Team; screenshot by WikiPrisma",
+    "license": "GPL-2.0-or-later",
+    "licenseUrl": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html",
+    "extension": "png"
+  }
+]
