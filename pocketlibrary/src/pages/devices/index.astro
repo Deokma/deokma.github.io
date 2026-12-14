@@ -1,0 +1,5 @@
+---
+import Base from '../../layouts/Base.astro';
+import { devices, link } from '../../lib/data';
+---
+<Base title="Devices — PocketLibrary"><div class="eyebrow">HARDWARE / PROFILES</div><h1>Handheld devices</h1><p>Firmware support for the PortMaster ecosystem, not per-game verification.</p><div class="grid">{devices.map(d=><a class="panel device" href={link('devices/'+d.id+'/')}><div class="eyebrow">HANDHELD</div><h2>{d.name}</h2><p>{d.firmware.join(' · ')}</p></a>)}</div><p><a href="https://github.com/PortsMaster/PortMaster-Info/blob/main/devices.json">Upstream device directory ↗</a></p></Base>
