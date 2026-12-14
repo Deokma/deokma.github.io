@@ -1,0 +1,244 @@
+[
+  {
+    "id": "sv-beneath-a-steel-sky",
+    "title": "Beneath a Steel Sky",
+    "provider": "ScummVM",
+    "kind": "engine",
+    "platform": null,
+    "year": null,
+    "development": "available",
+    "genres": [],
+    "ready": null,
+    "architectures": [],
+    "requirements": [
+      "Game data from official freeware page"
+    ],
+    "runtimes": [
+      "ScummVM"
+    ],
+    "updated": null,
+    "source": "https://www.scummvm.org/games/",
+    "verifiedAt": "2026-12-14",
+    "compatibility": "untested"
+  },
+  {
+    "id": "sv-broken-sword-25",
+    "title": "Broken Sword 2.5: The Return of the Templars",
+    "provider": "ScummVM",
+    "kind": "engine",
+    "platform": null,
+    "year": null,
+    "development": "available",
+    "genres": [],
+    "ready": null,
+    "architectures": [],
+    "requirements": [
+      "Game data from official freeware page"
+    ],
+    "runtimes": [
+      "ScummVM"
+    ],
+    "updated": null,
+    "source": "https://www.scummvm.org/games/",
+    "verifiedAt": "2026-12-14",
+    "compatibility": "untested"
+  },
+  {
+    "id": "sv-drascula",
+    "title": "Dráscula: The Vampire Strikes Back",
+    "provider": "ScummVM",
+    "kind": "engine",
+    "platform": null,
+    "year": null,
+    "development": "available",
+    "genres": [],
+    "ready": null,
+    "architectures": [],
+    "requirements": [
+      "Game data from official freeware page"
+    ],
+    "runtimes": [
+      "ScummVM"
+    ],
+    "updated": null,
+    "source": "https://www.scummvm.org/games/",
+    "verifiedAt": "2026-12-14",
+    "compatibility": "untested"
+  },
+  {
+    "id": "sv-dreamweb",
+    "title": "DreamWeb",
+    "provider": "ScummVM",
+    "kind": "engine",
+    "platform": null,
+    "year": null,
+    "development": "available",
+    "genres": [],
+    "ready": null,
+    "architectures": [],
+    "requirements": [
+      "Game data from official freeware page"
+    ],
+    "runtimes": [
+      "ScummVM"
+    ],
+    "updated": null,
+    "source": "https://www.scummvm.org/games/",
+    "verifiedAt": "2026-12-14",
+    "compatibility": "untested"
+  },
+  {
+    "id": "sv-flight-of-the-amazon-queen",
+    "title": "Flight of the Amazon Queen",
+    "provider": "ScummVM",
+    "kind": "engine",
+    "platform": null,
+    "year": null,
+    "development": "available",
+    "genres": [],
+    "ready": null,
+    "architectures": [],
+    "requirements": [
+      "Game data from official freeware page"
+    ],
+    "runtimes": [
+      "ScummVM"
+    ],
+    "updated": null,
+    "source": "https://www.scummvm.org/games/",
+    "verifiedAt": "2026-12-14",
+    "compatibility": "untested"
+  },
+  {
+    "id": "sv-lure-of-the-temptress",
+    "title": "Lure of the Temptress",
+    "provider": "ScummVM",
+    "kind": "engine",
+    "platform": null,
+    "year": null,
+    "development": "available",
+    "genres": [],
+    "ready": null,
+    "architectures": [],
+    "requirements": [
+      "Game data from official freeware page"
+    ],
+    "runtimes": [
+      "ScummVM"
+    ],
+    "updated": null,
+    "source": "https://www.scummvm.org/games/",
+    "verifiedAt": "2026-12-14",
+    "compatibility": "untested"
+  },
+  {
+    "id": "sv-soltys",
+    "title": "Sołtys",
+    "provider": "ScummVM",
+    "kind": "engine",
+    "platform": null,
+    "year": null,
+    "development": "available",
+    "genres": [],
+    "ready": null,
+    "architectures": [],
+    "requirements": [
+      "Game data from official freeware page"
+    ],
+    "runtimes": [
+      "ScummVM"
+    ],
+    "updated": null,
+    "source": "https://www.scummvm.org/games/",
+    "verifiedAt": "2026-12-14",
+    "compatibility": "untested"
+  },
+  {
+    "id": "sv-sfinx",
+    "title": "Sfinx",
+    "provider": "ScummVM",
+    "kind": "engine",
+    "platform": null,
+    "year": null,
+    "development": "available",
+    "genres": [],
+    "ready": null,
+    "architectures": [],
+    "requirements": [
+      "Game data from official freeware page"
+    ],
+    "runtimes": [
+      "ScummVM"
+    ],
+    "updated": null,
+    "source": "https://www.scummvm.org/games/",
+    "verifiedAt": "2026-12-14",
+    "compatibility": "untested"
+  },
+  {
+    "id": "sv-griffon-legend",
+    "title": "The Griffon Legend",
+    "provider": "ScummVM",
+    "kind": "engine",
+    "platform": null,
+    "year": null,
+    "development": "available",
+    "genres": [],
+    "ready": null,
+    "architectures": [],
+    "requirements": [
+      "Game data from official freeware page"
+    ],
+    "runtimes": [
+      "ScummVM"
+    ],
+    "updated": null,
+    "source": "https://www.scummvm.org/games/",
+    "verifiedAt": "2026-12-14",
+    "compatibility": "untested"
+  },
+  {
+    "id": "sv-nippon-safes",
+    "title": "Nippon Safes, Inc.",
+    "provider": "ScummVM",
+    "kind": "engine",
+    "platform": null,
+    "year": null,
+    "development": "available",
+    "genres": [],
+    "ready": null,
+    "architectures": [],
+    "requirements": [
+      "Game data from official freeware page"
+    ],
+    "runtimes": [
+      "ScummVM"
+    ],
+    "updated": null,
+    "source": "https://www.scummvm.org/games/",
+    "verifiedAt": "2026-12-14",
+    "compatibility": "untested"
+  },
+  {
+    "id": "sv-mystery-house",
+    "title": "Hi-Res Adventure #1: Mystery House",
+    "provider": "ScummVM",
+    "kind": "engine",
+    "platform": null,
+    "year": null,
+    "development": "available",
+    "genres": [],
+    "ready": null,
+    "architectures": [],
+    "requirements": [
+      "Game data from official freeware page"
+    ],
+    "runtimes": [
+      "ScummVM"
+    ],
+    "updated": null,
+    "source": "https://www.scummvm.org/games/",
+    "verifiedAt": "2026-12-14",
+    "compatibility": "untested"
+  }
+]
