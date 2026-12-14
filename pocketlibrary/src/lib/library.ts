@@ -43,7 +43,7 @@ export function replaceFavorites(ids:string[]){
   const old=JSON.parse(localStorage.getItem('pocketlibrary-v1')||'{}');
   localStorage.setItem('pocketlibrary-v1',JSON.stringify({...old,favorites:ids}));
 }
-const idPattern=/^(pm-[a-z0-9][a-z0-9._-]*\.zip|wd-q[1-9][0-9]*-q[1-9][0-9]*|(?:ob|sv)-[a-z0-9-]+)$/;
+const idPattern=/^(pm-[a-z0-9][a-z0-9._-]*\.zip|wd-q[1-9][0-9]*-q[1-9][0-9]*|(?:ob|sv|gh)-[a-z0-9-]+)$/;
 export async function importLibrary(text:string){
   if(text.length>20*1024*1024)throw new Error('Backup too large');
   const input=JSON.parse(text);
