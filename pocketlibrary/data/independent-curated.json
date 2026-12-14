@@ -101,5 +101,31 @@
     "updated": null,
     "verifiedAt": "2026-12-14",
     "compatibility": "untested"
+  },
+  {
+    "id": "gh-horizon-muos",
+    "title": "Horizon (Minecraft client)",
+    "kind": "engine",
+    "platform": "PC",
+    "year": null,
+    "development": "available",
+    "architectures": [
+      "aarch64"
+    ],
+    "requirements": [
+      "Original Minecraft Java Edition assets; follow the upstream asset setup"
+    ],
+    "runtimes": [
+      "Native Rust / GLES"
+    ],
+    "source": "https://github.com/gamecorner-033/horizon-muos",
+    "provider": "Independent GitHub",
+    "genres": [
+      "sandbox"
+    ],
+    "ready": false,
+    "updated": null,
+    "verifiedAt": "2026-12-14",
+    "compatibility": "untested"
   }
 ]
