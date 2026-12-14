@@ -36,3 +36,5 @@ See docs/providers.md and docs/progress.md.
 Wikidata integration imports English game labels and original platform associations under CC0; it does not claim emulator or device compatibility. The optional sync can fail without affecting PortMaster. ScummVM freeware entries are manually curated from its official downloads page.
 
 Personal library: open any game to save wishlist/installed/playing/completed state and notes in IndexedDB. The My library page includes existing LocalStorage favorites and supports JSON export and non-destructive merge import. Same Wikidata game IDs expose other platform listings; title matches across providers are suggestions only.
+
+Run `python scripts/sync_artwork.py` before building to fetch the reviewed screenshot assets. When unavailable, the app uses fallback tiles. Image credits are on detail pages. Compatibility reports live in `data/compatibility.json` and are manually reviewed; results are specific to device and firmware and conflicts are surfaced.
