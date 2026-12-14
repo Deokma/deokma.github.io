@@ -1,0 +1,90 @@
+[
+  {
+    "id": "rg40xx-h",
+    "name": "Anbernic RG40XX H",
+    "firmware": [
+      "muOS",
+      "KNULLI",
+      "ROCKNIX"
+    ]
+  },
+  {
+    "id": "rg40xx-v",
+    "name": "Anbernic RG40XX V",
+    "firmware": [
+      "muOS",
+      "KNULLI",
+      "ROCKNIX"
+    ]
+  },
+  {
+    "id": "rg35xx-h",
+    "name": "Anbernic RG35XX H",
+    "firmware": [
+      "muOS",
+      "KNULLI",
+      "ROCKNIX"
+    ]
+  },
+  {
+    "id": "rg35xx-plus",
+    "name": "Anbernic RG35XX Plus",
+    "firmware": [
+      "muOS",
+      "KNULLI",
+      "ROCKNIX"
+    ]
+  },
+  {
+    "id": "rg35xx-sp",
+    "name": "Anbernic RG35XX SP",
+    "firmware": [
+      "muOS",
+      "KNULLI",
+      "ROCKNIX"
+    ]
+  },
+  {
+    "id": "rgcubexx",
+    "name": "Anbernic RG CubeXX",
+    "firmware": [
+      "muOS",
+      "KNULLI",
+      "ROCKNIX"
+    ]
+  },
+  {
+    "id": "rg34xx",
+    "name": "Anbernic RG34XX",
+    "firmware": [
+      "muOS",
+      "KNULLI",
+      "ROCKNIX"
+    ]
+  },
+  {
+    "id": "r36s",
+    "name": "R36S",
+    "firmware": [
+      "ArkOS",
+      "AmberELEC",
+      "ROCKNIX"
+    ]
+  },
+  {
+    "id": "trimui-smart-pro",
+    "name": "TrimUI Smart Pro",
+    "firmware": [
+      "KNULLI",
+      "TrimUI"
+    ]
+  },
+  {
+    "id": "trimui-brick",
+    "name": "TrimUI Brick",
+    "firmware": [
+      "KNULLI",
+      "TrimUI"
+    ]
+  }
+]
