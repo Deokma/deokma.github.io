@@ -14,7 +14,7 @@ const { title = 'PocketLibrary', description = 'Discover game ports for Linux ha
 <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
 </head>
 <body>
-<header class="top"><div class="wrap nav"><a class="brand" href={link()}><span class="mark" aria-hidden="true">▦</span> Pocket<span>Library</span></a><nav aria-label="Main"><a href={link()}>Catalog</a><a href={link('devices/')}>Devices</a><a href={link('upcoming/')}>Upcoming</a><a href={link('library/')}>My library</a><a href={link('sources/')}>Sources</a></nav><a class="quiet" href="https://github.com/Deokma/deokma.github.io/issues">Contribute ↗</a></div></header>
+<header class="top"><div class="wrap nav"><a class="brand" href={link()}><span class="mark" aria-hidden="true">▦</span> Pocket<span>Library</span></a><nav aria-label="Main"><a href={link()}>Catalog</a><a href={link('devices/')}>Devices</a><a href={link('compatibility/')}>Compatibility</a><a href={link('upcoming/')}>Upcoming</a><a href={link('library/')}>My library</a><a href={link('sources/')}>Sources</a></nav><a class="quiet" href="https://github.com/Deokma/deokma.github.io/issues">Contribute ↗</a></div></header>
 <main class="wrap"><slot /></main>
 <footer class="wrap footer"><span>PocketLibrary · Independent handheld catalog</span><a href={link('sources/')}>Data & attribution</a><span>No ROMs or game files are hosted.</span></footer>
 </body>
