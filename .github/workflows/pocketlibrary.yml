@@ -1,0 +1,93 @@
+name: PocketLibrary build and sync
+on:
+  pull_request:
+    paths: ['pocketlibrary/**', '.github/workflows/pocketlibrary.yml']
+  workflow_dispatch:
+  schedule:
+    - cron: '17 */6 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: pocketlibrary-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Restore last known provider snapshot
+        if: github.event_name != 'pull_request'
+        uses: actions/cache/restore@v4
+        with:
+          path: pocketlibrary/data/snapshot.json
+          key: pocketlibrary-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: pocketlibrary-v1-
+      - name: Validate provider parser
+        working-directory: pocketlibrary
+        run: python -m unittest discover -s tests
+      - name: Synchronize real data
+        if: github.event_name != 'pull_request'
+        working-directory: pocketlibrary
+        run: python scripts/sync.py
+      - name: Install frontend dependencies
+        working-directory: pocketlibrary
+        run: npm install --no-audit --no-fund
+      - name: Type check and build
+        working-directory: pocketlibrary
+        run: |
+          npm run check
+          npm run build
+          test -f dist/index.html
+          test -f dist/devices/index.html
+      - name: Cache validated snapshot
+        if: github.event_name != 'pull_request'
+        uses: actions/cache/save@v4
+        with:
+          path: pocketlibrary/data/snapshot.json
+          key: pocketlibrary-v1-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Upload catalog preview
+        uses: actions/upload-artifact@v4
+        with:
+          name: pocketlibrary-preview
+          path: pocketlibrary/dist
+      - name: Assemble existing site and catalog
+        if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request' && vars.POCKETLIBRARY_DEPLOY == 'true'
+        run: |
+          mkdir -p "${RUNNER_TEMP}/pages"
+          git archive HEAD | tar -x -C "${RUNNER_TEMP}/pages"
+          rm -rf "${RUNNER_TEMP}/pages/pocketlibrary" "${RUNNER_TEMP}/pages/.github"
+          mkdir -p "${RUNNER_TEMP}/pages/pocketlibrary"
+          cp -a pocketlibrary/dist/. "${RUNNER_TEMP}/pages/pocketlibrary/"
+          touch "${RUNNER_TEMP}/pages/.nojekyll"
+          test -f "${RUNNER_TEMP}/pages/index.html"
+          test -f "${RUNNER_TEMP}/pages/pocketlibrary/index.html"
+          test "$(du -sb "${RUNNER_TEMP}/pages" | cut -f1)" -lt 1000000000
+      - name: Configure Pages
+        if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request' && vars.POCKETLIBRARY_DEPLOY == 'true'
+        uses: actions/configure-pages@v5
+      - name: Upload complete Pages artifact
+        if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request' && vars.POCKETLIBRARY_DEPLOY == 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/pages
+  deploy:
+    if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request' && vars.POCKETLIBRARY_DEPLOY == 'true'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
