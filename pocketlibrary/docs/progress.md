@@ -23,3 +23,5 @@ Third iteration CI passed: 1,545 PortMaster, 5,554 Wikidata records; 9 tests; 7,
 Fourth static build passed: 9,899 Wikidata + 1,545 PortMaster, 11,487 pages. Browser installation failed on ubuntu26.04 because Playwright 1.55 does not support it; pinned ubuntu-24.04. Added a validated compatibility model and selected-device/firmware filtering, one source-backed community report for RG40XX V + KNULLI, and a local image pipeline with two reviewed Wikimedia screenshot assets. Added quick-browse and featured artwork. No report is promoted to developer-verified without explicit version/date evidence. New CI pending.
 
 Added independent projects OpenCrossing, Halo CE and Space Rangers HD, and three source-backed community/developer reports. Unknown test dates remain null, so reports are not classified as fully verified. The RG40XX H is explicitly untested for Halo in its upstream README. Browser and asset download checks still required.
+
+Added compatibility evidence directory, device-specific report lists, reported-playable filter, and Playwright coverage for conflicting reports, exact device/firmware matching and invalid evidence.
