@@ -10,6 +10,7 @@ Requires Node 22 and Python 3.11+.
 cd pocketlibrary
 npm install
 python scripts/sync.py
+python scripts/sync_wikidata.py
 python -m unittest discover -s tests
 npm run check
 npm run build
@@ -31,3 +32,5 @@ PortMaster package records are not universal game identities. Do not merge title
 Favorites and device preferences currently use browser-local storage; they are not synchronized. No account is required.
 
 See docs/providers.md and docs/progress.md.
+
+Wikidata integration imports English game labels and original platform associations under CC0; it does not claim emulator or device compatibility. The optional sync can fail without affecting PortMaster. ScummVM freeware entries are manually curated from its official downloads page.
