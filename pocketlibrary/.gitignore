@@ -10,3 +10,5 @@ data/wikidata-snapshot.json
 preview/
 playwright-report/
 test-results/
+
+public/artwork/
