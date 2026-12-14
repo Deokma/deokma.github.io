@@ -4,3 +4,5 @@ node_modules/
 __pycache__/
 data/snapshot.json
 data/generated/
+
+data/wikidata-snapshot.json
