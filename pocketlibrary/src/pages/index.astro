@@ -2,8 +2,9 @@
 import Base from '../layouts/Base.astro';
 import Catalog from '../components/Catalog';
 import { db, devices, link, activeReports } from '../lib/data';
+import {downloadsFor} from '../lib/stats';
 import {artworkFor,artworkEntries} from '../lib/artwork';
-const records = db.ports.map(({id,title,provider,genres,ready,updated,compatibility,platform,development,kind}) => ({id,title,provider,genres,ready,updated,compatibility,platform,development,kind,artwork:artworkFor(id)?.asset||null}));
+const records = db.ports.map(({id,title,provider,genres,ready,updated,compatibility,platform,development,kind}) => ({id,title,provider,genres,ready,updated,compatibility,platform,development,kind,artwork:artworkFor(id)?.asset||null,downloads:downloadsFor(id)}));
 ---
 <Base title="PocketLibrary — Handheld game discovery">
 <section class="hero"><div class="eyebrow">LINUX HANDHELD INDEX / 01</div><h1>Find your next<br/>handheld game.</h1><p>One catalog for game ports, emulation candidates, engine recreations and your handheld. Know what exists before you install it.</p><div class="stats"><div><strong>{db.ports.length.toLocaleString('en-US')}</strong><span>Indexed implementations</span></div><div><strong>{devices.length}</strong><span>Device profiles</span></div><div><strong>{db.ports.filter(p => p.ready === true).length.toLocaleString('en-US')}</strong><span>Ready-to-run ports</span></div></div></section>
