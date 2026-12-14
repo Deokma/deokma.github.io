@@ -1,0 +1,7 @@
+---
+import Base from '../../layouts/Base.astro';
+import { devices, link } from '../../lib/data';
+export function getStaticPaths(){return devices.map(device=>({params:{id:device.id},props:{device}}));}
+const {device}=Astro.props;
+---
+<Base title={device.name+' — PocketLibrary'}><a class="back" href={link('devices/')}>← All devices</a><h1>{device.name}</h1><section class="panel"><h2>Listed firmware</h2><ul>{device.firmware.map((f:string)=><li>{f}</li>)}</ul><p>Verified playable games: 0 reviewed reports. The catalog includes untested ports.</p><a class="primary" href={link()+'?device='+encodeURIComponent(device.id)}>Browse catalog</a></section></Base>
