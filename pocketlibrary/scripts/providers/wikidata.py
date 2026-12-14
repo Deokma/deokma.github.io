@@ -8,6 +8,10 @@ PLATFORMS = {
     "Q172742": ("NES", "FCEUmm"),
     "Q183259": ("SNES", "Snes9x"),
     "Q10676": ("Sega Genesis / Mega Drive", "Genesis Plus GX"),
+    "Q10677": ("PlayStation", "PCSX ReARMed"),
+    "Q170325": ("PlayStation Portable", "PPSSPP"),
+    "Q184839": ("Nintendo 64", "Mupen64Plus-Next"),
+    "Q184198": ("Dreamcast", "Flycast"),
 }
 ENDPOINT = "https://query.wikidata.org/sparql"
 QUERY = """SELECT DISTINCT ?game ?platform ?title WHERE {
