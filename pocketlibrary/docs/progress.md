@@ -18,3 +18,6 @@ Added optional Wikidata platform catalog importer, six platform-to-core mappings
 
 ## Fourth iteration
 Third iteration CI passed: 1,545 PortMaster, 5,554 Wikidata records; 9 tests; 7,141 static pages. Added four console platforms, IndexedDB personal statuses/notes, backup/merge, library page, and alternate-release links using shared Wikidata entities; title-only suggestions explicitly remain unverified. New CI pending. No artwork or verified handheld test data introduced.
+
+## Fifth iteration
+Fourth static build passed: 9,899 Wikidata + 1,545 PortMaster, 11,487 pages. Browser installation failed on ubuntu26.04 because Playwright 1.55 does not support it; pinned ubuntu-24.04. Added a validated compatibility model and selected-device/firmware filtering, one source-backed community report for RG40XX V + KNULLI, and a local image pipeline with two reviewed Wikimedia screenshot assets. Added quick-browse and featured artwork. No report is promoted to developer-verified without explicit version/date evidence. New CI pending.
