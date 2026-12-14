@@ -9,5 +9,10 @@ export const coreDocs:Record<string,string> = {
   PPSSPP:'https://docs.libretro.com/library/ppsspp/',
   'Mupen64Plus-Next':'https://docs.libretro.com/library/mupen64plus/',
   Flycast:'https://docs.libretro.com/library/flycast/',
+  melonDS:'https://docs.libretro.com/library/melonds/',
+  Yabause:'https://docs.libretro.com/library/yabause/',
+  Stella:'https://docs.libretro.com/library/stella/',
+  'Beetle NeoPop':'https://docs.libretro.com/library/beetle_neopop/',
+  'Beetle PCE Fast':'https://docs.libretro.com/library/beetle_pce_fast/',
   ScummVM:'https://docs.scummvm.org/en/latest/'
 };
