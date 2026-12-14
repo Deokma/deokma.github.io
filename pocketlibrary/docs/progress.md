@@ -12,3 +12,6 @@ Remaining: locked dependencies, full game/release/implementation model, reviewed
 
 ## Second iteration
 First CI run passed: 1,545 live PortMaster records, six Python tests and 1,560 static pages; Astro check reported zero errors/warnings. Added 15 manually verified OldBits project listings, original-platform and provider filters, separate provider-reported development status, upcoming page, individual project references and corrected PortMaster detail links. Cross-provider identities remain intentionally separate pending explicit mappings. Updated CI and browser validation still pending. No production deployment.
+
+## Third iteration
+Added optional Wikidata platform catalog importer, six platform-to-core mappings with official docs, ScummVM freeware catalog, launch method filters, separate provenance, additional parser tests and CI snapshot caching. This does not establish game-specific compatibility. Live Wikidata import and frontend build need CI verification. ROMsFun not integrated; access and redistribution not verified.
