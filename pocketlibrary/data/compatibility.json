@@ -235,7 +235,7 @@
   },
   {
     "id": "community-shovelknight-rg40xxh-goose",
-    "implementationId": "pm-shovelknight.zip",
+    "implementationId": "pm-shovel.knight.zip",
     "device": "rg40xx-h",
     "firmware": "muOS",
     "firmwareVersion": "2508 Goose",
@@ -253,7 +253,7 @@
   },
   {
     "id": "community-sonicmania-rg40xxh-goose",
-    "implementationId": "pm-sonicmania.zip",
+    "implementationId": "pm-sonic.mania.zip",
     "device": "rg40xx-h",
     "firmware": "muOS",
     "firmwareVersion": "2508 Goose",
@@ -307,7 +307,7 @@
   },
   {
     "id": "community-shovelknight-rg40xxh-banana",
-    "implementationId": "pm-shovelknight.zip",
+    "implementationId": "pm-shovel.knight.zip",
     "device": "rg40xx-h",
     "firmware": "muOS",
     "firmwareVersion": "Banana",
@@ -325,7 +325,7 @@
   },
   {
     "id": "community-halflife-rg40xxh-banana",
-    "implementationId": "pm-halflife.zip",
+    "implementationId": "pm-half-life.zip",
     "device": "rg40xx-h",
     "firmware": "muOS",
     "firmwareVersion": "Banana",
