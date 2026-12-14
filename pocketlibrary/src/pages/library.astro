@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import Library from '../components/Library';
+import {db,link} from '../lib/data';
+const records=db.ports.map(({id,title,provider,platform})=>({id,title,provider,platform}));
+---
+<Base title="My library — PocketLibrary">
+<div class="eyebrow">PERSONAL / COLLECTION</div><h1>My library</h1><p>Wishlist, installed games, play progress and favorites. Stored locally in this browser. Export a backup before clearing site data or moving to another device.</p>
+<Library client:load records={records} base={link()}/>
+<noscript><p>Enable JavaScript to access the local library.</p></noscript>
+</Base>

@@ -1,0 +1,5 @@
+---
+import Base from '../layouts/Base.astro';
+import { db, link } from '../lib/data';
+---
+<Base title="All ports — PocketLibrary"><h1>All ports</h1><p>{db.ports.length} records · compatibility untested</p><ul class="static-list">{db.ports.slice().sort((a,b)=>a.title.localeCompare(b.title)).map(p=><li><a href={link('games/'+p.id+'/')}>{p.title}</a></li>)}</ul></Base>

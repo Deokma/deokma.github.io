@@ -1,0 +1,30 @@
+---
+import Base from '../../layouts/Base.astro';
+import { db,link,developmentLabel,relatedFor,reportsFor,devices,type Port } from '../../lib/data';
+export function getStaticPaths(){return db.ports.map(port=>({params:{id:port.id},props:{port}}));}
+import CompatibilityPanel from '../../components/CompatibilityPanel';
+import {downloadsFor,statsSyncedAt,statsSource} from '../../lib/stats';
+import {artworkFor} from '../../lib/artwork';
+import LibraryControl from '../../components/LibraryControl';
+const {port}=Astro.props as {port:Port};
+const related=relatedFor(port);
+const reports=reportsFor(port.id);
+const art=artworkFor(port.id);
+const downloads=downloadsFor(port.id);
+const display=(a:string[])=>a.length?a.join(', '):'Not specified';
+const isPM=port.provider==='PortMaster';
+const isOB=port.provider==='OldBits Hub';
+const isEmu=port.kind==='emulation';
+const isIndependent=port.provider==='Independent GitHub';
+import {launchLabels,coreDocs} from '../../lib/launch';
+const issue='https://github.com/Deokma/deokma.github.io/issues/new?title='+encodeURIComponent('Compatibility: '+port.title)+'&body='+encodeURIComponent('Implementation: '+port.id+'\nDevice:\nFirmware/version:\nPort version:\nResult:\nSettings and measured FPS (if known):\nEvidence URL:\nTest date:');
+---
+<Base title={port.title+' — PocketLibrary'}>
+<a class="back" href={link()}>← Catalog</a>
+<section class="detail"><div>{art?<img class="detail-art" src={link(art.asset)} alt={port.title+' screenshot'}/>:<div class="tile large" aria-hidden="true">{port.title.slice(0,2).toUpperCase()}<small>{port.provider}</small></div>}{art&&<p class="credit">Screenshot: {art.author} · <a href={art.licenseUrl}>{art.license}</a> · <a href={art.source}>Original</a></p>}</div><div><div class="eyebrow">{port.provider} / {port.platform||'Platform unspecified'}</div><h1>{port.title}</h1><p><span class="badge">{developmentLabel[port.development]}</span> <span class="badge">{reports.length?reports.length+' compatibility report(s)':'Compatibility untested'}</span></p><p>{isPM?(port.ready===true?'Provider marks this port ready to run.':port.ready===false?'Additional files or setup may be required.':'Original file requirements are unknown.'):isOB?'The provider describes this implementation as an ARM recompilation. Distribution rights have not been independently established.':isEmu?'A platform listing, not a verified launch method on your device. You need a legally obtained game image.':isIndependent?'Independent native project. Supply the original game files specified by its maintainer. Check the device-specific reports below.':'The official ScummVM site lists game downloads. Check its game-specific terms. Handheld compatibility is untested.'}</p><a class="primary" href={port.source} rel="noopener noreferrer">View source information ↗</a></div></section>
+<section class="panel"><h2>Launch information</h2><dl><dt>Distribution</dt><dd>{launchLabels[port.kind]||port.kind}</dd><dt>Original platform</dt><dd>{port.platform||'Unknown'}</dd><dt>Source release year</dt><dd>{port.year||'Unknown'}</dd><dt>Architecture</dt><dd>{display(port.architectures)}</dd><dt>Requirements</dt><dd>{display(port.requirements)}</dd><dt>Runtime</dt><dd>{port.runtimes.length?port.runtimes.map((core,i)=><>{i?', ':''}{coreDocs[core]?<a href={coreDocs[core]}>{core} ↗</a>:core}</>):'Not specified'}</dd><dt>Genre</dt><dd>{display(port.genres)}</dd><dt>Source checked</dt><dd>{port.verifiedAt?.slice(0,10)||'Unknown'}</dd>{downloads!==null&&<><dt>PortMaster downloads</dt><dd>{downloads.toLocaleString('en-US')} <small>· <a href={statsSource}>Source</a> · {statsSyncedAt?.slice(0,10)||'Unknown sync date'} · Package downloads, not unique players</small></dd></>}<dt>Last upstream update</dt><dd>{port.updated||'Unknown'}</dd></dl>{isPM?<p><a href="https://portmaster.games/installation/installing-ports/">Official installation guide ↗</a> · Consult the game page for legally acquired original files.</p>:isEmu?<p>Consult the core documentation above, and check whether the selected firmware includes that core. This site does not supply ROMs or BIOS files.</p>:port.kind==='engine'?<p><a href={port.source}>Official game downloads ↗</a> · Install the ScummVM runtime if your firmware supports it.</p>:isIndependent?<p><a href={port.source}>Project README and installation instructions ↗</a> · No game assets are hosted here.</p>:<p>No verified installation guide or authorized game download is provided here.</p>}</section>
+<CompatibilityPanel client:load reports={reports} devices={devices} issue={issue}/>
+{related.confirmed.length>0&&<section class="panel"><h2>Other platforms in Wikidata</h2><p>Same source game entity; platform releases can differ. Compatibility is not transferred between them.</p><ul class="related-list">{related.confirmed.map(p=><li><a href={link('games/'+p.id+'/')}>{p.platform||p.title}</a><span>{launchLabels[p.kind]}</span></li>)}</ul></section>}
+{related.possible.length>0&&<section class="panel"><h2>Possible related implementations</h2><p>Matching title only. These can be unrelated games or different adaptations; no records have been merged.</p><ul class="related-list">{related.possible.map(p=><li><a href={link('games/'+p.id+'/')}>{p.title}</a><span>{p.provider} · {p.platform||launchLabels[p.kind]}</span></li>)}</ul></section>}
+<LibraryControl client:visible id={port.id}/>
+</Base>

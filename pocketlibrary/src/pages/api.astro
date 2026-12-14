@@ -1,0 +1,5 @@
+---
+import Base from '../layouts/Base.astro';
+import {link} from '../lib/data';
+---
+<Base title="Data API — PocketLibrary"><div class="eyebrow">DEVELOPERS / STATIC DATA</div><h1>Public data API</h1><p>Read-only, static JSON snapshots. No account, server or API key required. Use the manifest to discover data and check synchronization status.</p><section class="panel"><h2>Version 1</h2><ul class="related-list">{['index','catalog','devices','compatibility','artwork'].map(name=><li><a href={link('api/v1/'+name+'.json')}>{name}.json</a></li>)}</ul><p>Records identify implementations rather than unique games. Metadata is not proof of compatibility. Keep the source and evidence URLs; artwork has separate licenses. No game files are distributed.</p></section></Base>

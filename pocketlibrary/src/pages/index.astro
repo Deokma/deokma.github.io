@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import Catalog from '../components/Catalog';
+import { db, devices, link, activeReports } from '../lib/data';
+import {downloadsFor} from '../lib/stats';
+import {artworkFor,artworkEntries} from '../lib/artwork';
+const records = db.ports.map(({id,title,provider,genres,ready,updated,compatibility,platform,development,kind}) => ({id,title,provider,genres,ready,updated,compatibility,platform,development,kind,artwork:artworkFor(id)?.asset||null,downloads:downloadsFor(id)}));
+---
+<Base title="PocketLibrary — Handheld game discovery">
+<section class="hero"><div class="eyebrow">LINUX HANDHELD INDEX / 01</div><h1>Find your next<br/>handheld game.</h1><p>One catalog for game ports, emulation candidates, engine recreations and your handheld. Know what exists before you install it.</p><div class="stats"><div><strong>{db.ports.length.toLocaleString('en-US')}</strong><span>Indexed implementations</span></div><div><strong>{devices.length}</strong><span>Device profiles</span></div><div><strong>{db.ports.filter(p => p.ready === true).length.toLocaleString('en-US')}</strong><span>Ready-to-run ports</span></div></div></section>
+<div class="quick-browse"><a href={link()+'?kind=port'}>PortMaster packages <span>{db.ports.filter(p=>p.kind==='port').length}</span></a><a href={link()+'?kind=emulation'}>Emulation <span>{db.ports.filter(p=>p.kind==='emulation').length}</span></a><a href={link()+'?kind=engine'}>Game engines <span>{db.ports.filter(p=>p.kind==='engine').length}</span></a><a href={link()+'?kind=recompilation'}>Recompilations <span>{db.ports.filter(p=>p.kind==='recompilation').length}</span></a><a href={link()+'?provider=Independent%20GitHub'}>Independent ports <span>{db.ports.filter(p=>p.provider==='Independent GitHub').length}</span></a></div>
+{artworkEntries.length>0&&<section class="featured"><div class="eyebrow">FROM THE CATALOG</div><h2>Open-source games</h2><div class="featured-grid">{artworkEntries.filter(a=>db.ports.some(p=>p.id===a.id)).map(a=><a class="featured-game" href={link('games/'+a.id+'/')}><img src={link(a.asset)} alt={a.title+' gameplay screenshot'} width="640" height="360" loading="lazy"/><div><strong>{a.title}</strong><small>Screenshot · {a.author}</small></div></a>)}</div></section>}
+<div class="catalog-head"><div><div class="eyebrow">BROWSE / ALL SOURCES</div><h2>Game catalog</h2></div><a href={link('sources/')} class="status">PortMaster: {db.sourceStatus} · Multiple sources</a></div>
+<p class="note">Provider listings are not device-specific test results. No game in this release is marked verified playable without evidence.</p>
+<Catalog client:load records={records} devices={devices} reports={activeReports} base={link()} />
+<noscript><p>JavaScript is required for filters. <a href={link('all/')}>Browse the static index</a>.</p></noscript>
+</Base>

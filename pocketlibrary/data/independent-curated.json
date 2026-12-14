@@ -1,0 +1,131 @@
+[
+  {
+    "id": "gh-opencrossing",
+    "title": "Animal Crossing",
+    "kind": "decompilation",
+    "platform": "GameCube",
+    "year": 2001,
+    "development": "early-access",
+    "architectures": [
+      "armhf"
+    ],
+    "requirements": [
+      "Original USA GameCube disc image (GAFE01)"
+    ],
+    "runtimes": [],
+    "source": "https://github.com/TechProGabe/OpenCrossing-Anbernic",
+    "provider": "Independent GitHub",
+    "genres": [],
+    "ready": false,
+    "updated": null,
+    "verifiedAt": "2026-12-14",
+    "compatibility": "untested"
+  },
+  {
+    "id": "gh-halo-ce",
+    "title": "Halo: Combat Evolved",
+    "kind": "decompilation",
+    "platform": "Xbox",
+    "year": 2001,
+    "development": "available",
+    "architectures": [
+      "aarch64"
+    ],
+    "requirements": [
+      "Original Xbox disc image (North American or European)",
+      "Approximately 3 GB free storage"
+    ],
+    "runtimes": [
+      "SDL2",
+      "OpenGL ES"
+    ],
+    "source": "https://github.com/kirklandsig/halo-ce-anbernic-rg35xx",
+    "provider": "Independent GitHub",
+    "genres": [],
+    "ready": false,
+    "updated": null,
+    "verifiedAt": "2026-12-14",
+    "compatibility": "untested"
+  },
+  {
+    "id": "gh-space-rangers-hd",
+    "title": "Space Rangers HD: A War Apart",
+    "kind": "native",
+    "platform": "PC",
+    "year": 2013,
+    "development": "early-access",
+    "architectures": [
+      "armhf",
+      "aarch64"
+    ],
+    "requirements": [
+      "Original game data from a legitimately acquired installation"
+    ],
+    "runtimes": [
+      "SDL2"
+    ],
+    "source": "https://github.com/YOZH3G/SRHD_FPC_Anbernic",
+    "provider": "Independent GitHub",
+    "genres": [],
+    "ready": false,
+    "updated": null,
+    "verifiedAt": "2026-12-14",
+    "compatibility": "untested"
+  },
+  {
+    "id": "gh-domekeeper",
+    "title": "Dome Keeper",
+    "kind": "native",
+    "platform": "PC",
+    "year": 2022,
+    "development": "available",
+    "architectures": [
+      "aarch64",
+      "x86_64"
+    ],
+    "requirements": [
+      "Legitimately acquired Steam game data (domekeeper.pck)",
+      "1 GB RAM recommended"
+    ],
+    "runtimes": [
+      "Godot 4.3",
+      "Westonpack"
+    ],
+    "source": "https://github.com/crxssrazr93/domekeeper-portmaster",
+    "provider": "Independent GitHub",
+    "genres": [
+      "action",
+      "strategy"
+    ],
+    "ready": false,
+    "updated": null,
+    "verifiedAt": "2026-12-14",
+    "compatibility": "untested"
+  },
+  {
+    "id": "gh-horizon-muos",
+    "title": "Horizon (Minecraft client)",
+    "kind": "native",
+    "platform": "PC",
+    "year": null,
+    "development": "available",
+    "architectures": [
+      "aarch64"
+    ],
+    "requirements": [
+      "Original Minecraft Java Edition assets; follow the upstream asset setup"
+    ],
+    "runtimes": [
+      "Native Rust / GLES"
+    ],
+    "source": "https://github.com/gamecorner-033/horizon-muos",
+    "provider": "Independent GitHub",
+    "genres": [
+      "sandbox"
+    ],
+    "ready": false,
+    "updated": null,
+    "verifiedAt": "2026-12-14",
+    "compatibility": "untested"
+  }
+]

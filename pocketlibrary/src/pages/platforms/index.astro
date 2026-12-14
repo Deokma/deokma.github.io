@@ -1,0 +1,13 @@
+---
+import Base from '../../layouts/Base.astro';
+import {db,link} from '../../lib/data';
+import {coreDocs} from '../../lib/launch';
+const platforms=[...new Set(db.ports.map(p=>p.platform).filter((p):p is string=>!!p))].sort();
+const counts=new Map<string,{all:number,emu:number,cores:Set<string>}>();
+for(const p of db.ports){if(!p.platform)continue;const row=counts.get(p.platform)||{all:0,emu:0,cores:new Set<string>()};row.all++;if(p.kind==='emulation'){row.emu++;p.runtimes.forEach(c=>row.cores.add(c));}counts.set(p.platform,row);}
+---
+<Base title="Platforms — PocketLibrary">
+<div class="eyebrow">SYSTEMS / ORIGINAL HARDWARE</div><h1>Browse platforms</h1>
+<p>Discover games by original platform. Emulator suggestions are not proof that a particular handheld can run a title.</p>
+<div class="grid platform-grid">{platforms.map(p=>{const row=counts.get(p)!;return <article class="panel"><div class="eyebrow">{row.all.toLocaleString('en-US')} records</div><h2>{p}</h2><p>{row.emu?row.emu.toLocaleString('en-US')+' emulation candidates':'Ports and announcements'}</p>{row.cores.size>0&&<p>Suggested cores: {[...row.cores].map((c,i)=><>{i?' · ':''}{coreDocs[c]?<a href={coreDocs[c]}>{c}</a>:c}</>)}</p>}<a class="primary" href={link()+'?platform='+encodeURIComponent(p)}>Browse games →</a></article>;})}</div>
+</Base>

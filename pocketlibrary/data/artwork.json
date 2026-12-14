@@ -1,0 +1,47 @@
+[
+  {
+    "id": "pm-openttd.zip",
+    "title": "OpenTTD",
+    "file": "Openttd ulysse.png",
+    "author": "Ulyssedu45",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "extension": "png"
+  },
+  {
+    "id": "pm-supertux.zip",
+    "title": "SuperTux",
+    "file": "SuperTux 0.4.0.png",
+    "author": "SuperTux Development Team; screenshot by WikiPrisma",
+    "license": "GPL-2.0-or-later",
+    "licenseUrl": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html",
+    "extension": "png"
+  },
+  {
+    "id": "pm-supertuxkart.zip",
+    "title": "SuperTuxKart",
+    "file": "SuperTuxKart 0.8 screenshot.jpg",
+    "author": "SuperTuxKart development team",
+    "license": "GPL-3.0-or-later / CC BY-SA 3.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:SuperTuxKart_0.8_screenshot.jpg",
+    "extension": "jpg"
+  },
+  {
+    "id": "pm-neverball.zip",
+    "title": "Neverball",
+    "file": "Neverball Gameplay Screenshot 1.png",
+    "author": "Maxi123ID",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "extension": "png"
+  },
+  {
+    "id": "pm-minetest.zip",
+    "title": "Luanti / Minetest",
+    "file": "Minetest - Screenshot2.png",
+    "author": "AirSThib",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "extension": "png"
+  }
+]

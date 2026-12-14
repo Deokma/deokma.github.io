@@ -1,0 +1,5 @@
+---
+import Base from '../layouts/Base.astro';
+import {link} from '../lib/data';
+---
+<Base title="Offline — PocketLibrary"><h1>You're offline.</h1><p>Previously visited pages may still be available. New game pages require a connection. Your personal collection remains stored on this device.</p><p><a href={link()}>Try cached catalog</a> · <a href={link('library/')}>My library</a></p></Base>
