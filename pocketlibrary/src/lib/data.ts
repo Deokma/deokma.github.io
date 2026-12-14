@@ -5,6 +5,8 @@ import devices from '../../data/devices.json';
 import oldbits from '../../data/oldbits-curated.json';
 import scumm from '../../data/scummvm-curated.json';
 import {indexRelated} from './related';
+import rawReports from '../../data/compatibility.json';
+import {validateReport,type Report} from './compatibility';
 export type Development = 'available' | 'early-access' | 'in-development' | 'announced' | 'unknown';
 export type Port = {
   id:string; title:string; provider:string; kind:string; genres:string[];
@@ -41,3 +43,13 @@ export const base=import.meta.env.BASE_URL.replace(/\/?$/,'/');
 export const link=(route='')=>base+route;
 
 export const relatedFor=indexRelated(db.ports);
+
+export const reports:Report[]=rawReports.map(r=>({...r,status:r.status as Report['status'],confidence:r.confidence as Report['confidence']}));
+const reportIDs=new Set<string>();
+for(const report of reports){
+  validateReport(report);
+  if(reportIDs.has(report.id)||!devices.some(d=>d.id===report.device&&d.firmware.includes(report.firmware)))throw new Error('Invalid report reference: '+report.id);
+  reportIDs.add(report.id);
+}
+export const activeReports=reports.filter(r=>ids.has(r.implementationId));
+export const reportsFor=(id:string)=>activeReports.filter(r=>r.implementationId===id);
