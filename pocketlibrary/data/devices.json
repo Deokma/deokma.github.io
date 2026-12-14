@@ -86,5 +86,248 @@
       "KNULLI",
       "TrimUI"
     ]
+  },
+  {
+    "id": "rg28xx",
+    "name": "Anbernic RG28XX",
+    "firmware": [
+      "muOS",
+      "KNULLI",
+      "ROCKNIX"
+    ]
+  },
+  {
+    "id": "rg34xx-sp",
+    "name": "Anbernic RG34XX SP",
+    "firmware": [
+      "muOS",
+      "KNULLI",
+      "ROCKNIX"
+    ]
+  },
+  {
+    "id": "rg-arc-d",
+    "name": "Anbernic RG ARC-D",
+    "firmware": [
+      "ROCKNIX"
+    ]
+  },
+  {
+    "id": "rg-arc-s",
+    "name": "Anbernic RG ARC-S",
+    "firmware": [
+      "ROCKNIX"
+    ]
+  },
+  {
+    "id": "rg351mp",
+    "name": "Anbernic RG351MP",
+    "firmware": [
+      "ArkOS",
+      "AmberELEC",
+      "TheRA"
+    ]
+  },
+  {
+    "id": "rg351p",
+    "name": "Anbernic RG351P/M",
+    "firmware": [
+      "AmberELEC",
+      "ArkOS (Wummle)",
+      "ROCKNIX"
+    ]
+  },
+  {
+    "id": "rg351v",
+    "name": "Anbernic RG351V",
+    "firmware": [
+      "AmberELEC",
+      "ArkOS",
+      "ROCKNIX"
+    ]
+  },
+  {
+    "id": "rg353m",
+    "name": "Anbernic RG353 M/V/P",
+    "firmware": [
+      "ArkOS"
+    ]
+  },
+  {
+    "id": "rg353ps",
+    "name": "Anbernic RG353 VS/PS",
+    "firmware": [
+      "ArkOS",
+      "ROCKNIX"
+    ]
+  },
+  {
+    "id": "rg503",
+    "name": "Anbernic RG503",
+    "firmware": [
+      "ArkOS",
+      "ROCKNIX"
+    ]
+  },
+  {
+    "id": "rg552",
+    "name": "Anbernic RG552",
+    "firmware": [
+      "AmberELEC",
+      "ROCKNIX"
+    ]
+  },
+  {
+    "id": "rgb10",
+    "name": "Powkiddy RGB10",
+    "firmware": [
+      "ArkOS",
+      "ROCKNIX"
+    ]
+  },
+  {
+    "id": "rgb10max3",
+    "name": "Powkiddy RGB10MAX3",
+    "firmware": [
+      "ROCKNIX"
+    ]
+  },
+  {
+    "id": "rgb10max3pro",
+    "name": "Powkiddy RGB10MAX3 Pro",
+    "firmware": [
+      "ROCKNIX"
+    ]
+  },
+  {
+    "id": "rgb20s",
+    "name": "Powkiddy RGB20S",
+    "firmware": [
+      "AmberELEC"
+    ]
+  },
+  {
+    "id": "rgb30",
+    "name": "Powkiddy RGB30",
+    "firmware": [
+      "ArkOS",
+      "ROCKNIX"
+    ]
+  },
+  {
+    "id": "rk2023",
+    "name": "Powkiddy RK2023",
+    "firmware": [
+      "ArkOS",
+      "ROCKNIX"
+    ]
+  },
+  {
+    "id": "x55",
+    "name": "Powkiddy X55",
+    "firmware": [
+      "ROCKNIX"
+    ]
+  },
+  {
+    "id": "r33s",
+    "name": "R33S",
+    "firmware": [
+      "AmberELEC",
+      "ArkOS",
+      "ROCKNIX"
+    ]
+  },
+  {
+    "id": "r35s",
+    "name": "R35S",
+    "firmware": [
+      "AmberELEC",
+      "ArkOS",
+      "ROCKNIX"
+    ]
+  },
+  {
+    "id": "ace",
+    "name": "Gameforce Ace",
+    "firmware": [
+      "ROCKNIX"
+    ]
+  },
+  {
+    "id": "chi",
+    "name": "Gameforce Chi",
+    "firmware": [
+      "ArkOS",
+      "EmuELEC"
+    ]
+  },
+  {
+    "id": "gkd-bubble",
+    "name": "Game Kiddy GKD Bubble",
+    "firmware": [
+      "EMUELEC"
+    ]
+  },
+  {
+    "id": "oga",
+    "name": "ODROID GO Advance",
+    "firmware": [
+      "AmberELEC",
+      "ArkOS",
+      "EmuELEC",
+      "ROCKNIX"
+    ]
+  },
+  {
+    "id": "ogs",
+    "name": "ODROID GO Super",
+    "firmware": [
+      "AmberELEC",
+      "ArkOS",
+      "EmuELEC",
+      "ROCKNIX"
+    ]
+  },
+  {
+    "id": "ogu",
+    "name": "ODROID GO Ultra",
+    "firmware": [
+      "AmberELEC",
+      "ROCKNIX"
+    ]
+  },
+  {
+    "id": "rp5",
+    "name": "Retroid Pocket 5",
+    "firmware": [
+      "Batocera",
+      "ROCKNIX"
+    ]
+  },
+  {
+    "id": "rpmini",
+    "name": "Retroid Pocket Mini",
+    "firmware": [
+      "Batocera",
+      "ROCKNIX"
+    ]
+  },
+  {
+    "id": "steamdeck",
+    "name": "Valve Steam Deck",
+    "firmware": [
+      "Batocera",
+      "RetroDECK"
+    ]
+  },
+  {
+    "id": "xu10",
+    "name": "MagicX XU10",
+    "firmware": [
+      "AmberELEC",
+      "ArkOS",
+      "ROCKNIX"
+    ]
   }
 ]
