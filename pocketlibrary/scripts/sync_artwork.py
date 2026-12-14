@@ -18,10 +18,13 @@ def main():
         name = entry["file"].replace(" ", "_")
         digest = hashlib.md5(name.encode("utf-8")).hexdigest()
         url = f"https://upload.wikimedia.org/wikipedia/commons/{digest[0]}/{digest[:2]}/{quote(name)}"
-        if entry["extension"] != "png":
-            raise ValueError("Only PNG assets currently supported")
-        target = OUTPUT / (entry["id"] + ".png")
-        if target.exists() and target.read_bytes().startswith(b"\x89PNG\r\n\x1a\n"):
+        extension = entry["extension"]
+        signatures = {"png": b"\x89PNG\r\n\x1a\n", "jpg": b"\xff\xd8\xff"}
+        if extension not in signatures:
+            raise ValueError("Unsupported image type")
+        signature = signatures[extension]
+        target = OUTPUT / (entry["id"] + "." + extension)
+        if target.exists() and target.read_bytes().startswith(signature):
             continue
         try:
             request = Request(url, headers={"User-Agent": "PocketLibrary/0.3 (https://github.com/Deokma/deokma.github.io; curated licensed artwork)"})
@@ -29,8 +32,8 @@ def main():
                 if urlparse(response.geturl()).hostname != "upload.wikimedia.org":
                     raise ValueError("Unexpected image host")
                 data = response.read(MAX_BYTES + 1)
-            if len(data) > MAX_BYTES or not data.startswith(b"\x89PNG\r\n\x1a\n"):
-                raise ValueError("Invalid PNG")
+            if len(data) > MAX_BYTES or not data.startswith(signature):
+                raise ValueError("Invalid image")
             temp = target.with_suffix(".tmp")
             temp.write_bytes(data)
             os.replace(temp, target)
