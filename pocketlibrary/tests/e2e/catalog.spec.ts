@@ -10,6 +10,7 @@ test('search, source filters, favorite and screenshots',async({page})=>{
   await expect(page).toHaveURL(/device=/);
   const search=page.getByRole('searchbox',{name:'Search catalog'});
   await expect(search).toBeVisible();
+  await page.screenshot({path:path.join(preview,'catalog-initial.png'),fullPage:false});
   await page.getByLabel('Source',{exact:true}).selectOption('PortMaster');
   await search.fill('2048');
   const card=page.locator('article.card').filter({has:page.getByRole('heading',{name:'2048',exact:true})});
