@@ -1,16 +1,15 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { db, link, type Port } from '../../lib/data';
-export function getStaticPaths() {
-  return db.ports.map(port => ({params:{id:port.id},props:{port}}));
-}
-const { port } = Astro.props as {port:Port};
-const display = (a:string[]) => a.length ? a.join(', ') : 'Not specified';
-const issue = 'https://github.com/Deokma/deokma.github.io/issues/new?title='+encodeURIComponent('Compatibility: '+port.title)+'&body='+encodeURIComponent('Port: '+port.id+'\nDevice:\nFirmware/version:\nPort version:\nResult:\nSettings and measured FPS (if known):\nEvidence URL:\nTest date:');
+import { db,link,developmentLabel,type Port } from '../../lib/data';
+export function getStaticPaths(){return db.ports.map(port=>({params:{id:port.id},props:{port}}));}
+const {port}=Astro.props as {port:Port};
+const display=(a:string[])=>a.length?a.join(', '):'Not specified';
+const isPM=port.provider==='PortMaster';
+const issue='https://github.com/Deokma/deokma.github.io/issues/new?title='+encodeURIComponent('Compatibility: '+port.title)+'&body='+encodeURIComponent('Implementation: '+port.id+'\nDevice:\nFirmware/version:\nPort version:\nResult:\nSettings and measured FPS (if known):\nEvidence URL:\nTest date:');
 ---
 <Base title={port.title+' — PocketLibrary'}>
-<a class="back" href={link()}>← All ports</a>
-<section class="detail"><div class="tile large" aria-hidden="true">{port.title.slice(0,2).toUpperCase()}<small>PORTMASTER</small></div><div><div class="eyebrow">PORT / {port.provider}</div><h1>{port.title}</h1><p class="badge">Compatibility untested</p><p>{port.ready===true?'Provider marks this port ready to run.':port.ready===false?'Additional files or setup may be required.':'Original file requirements are unknown.'} Device-specific performance is not verified.</p><a class="primary" href={port.source} rel="noopener noreferrer">View upstream project ↗</a></div></section>
-<section class="panel"><h2>Launch information</h2><dl><dt>Distribution</dt><dd>Port package; exact execution method not classified</dd><dt>Architecture</dt><dd>{display(port.architectures)}</dd><dt>Requirements</dt><dd>{display(port.requirements)}</dd><dt>Runtime</dt><dd>{display(port.runtimes)}</dd><dt>Genre</dt><dd>{display(port.genres)}</dd><dt>Last upstream update</dt><dd>{port.updated || 'Unknown'}</dd></dl><p>Read the upstream README for installation instructions, game-file requirements and device limitations.</p><a href="https://portmaster.games/installation/">PortMaster installation guide ↗</a></section>
-<section class="panel"><h2>Compatibility evidence</h2><p>No reviewed device and firmware test is available. Do not interpret the port listing as proof of playability.</p><a href={issue}>Submit a compatibility report ↗</a></section>
+<a class="back" href={link()}>← Catalog</a>
+<section class="detail"><div class="tile large" aria-hidden="true">{port.title.slice(0,2).toUpperCase()}<small>{port.provider}</small></div><div><div class="eyebrow">{port.provider} / {port.platform||'Platform unspecified'}</div><h1>{port.title}</h1><p><span class="badge">{developmentLabel[port.development]}</span> <span class="badge">Compatibility untested</span></p><p>{isPM?(port.ready===true?'Provider marks this port ready to run.':port.ready===false?'Additional files or setup may be required.':'Original file requirements are unknown.'):'The provider describes this implementation as an ARM recompilation. Release status is provider-reported; licensing and distribution rights have not been independently established.'}</p><a class="primary" href={port.source} rel="noopener noreferrer">View source information ↗</a></div></section>
+<section class="panel"><h2>Launch information</h2><dl><dt>Distribution</dt><dd>{isPM?'PortMaster package; exact execution method not classified':'Reported ARM recompilation (not emulation)'}</dd><dt>Original platform</dt><dd>{port.platform||'Unknown'}</dd><dt>Source release year</dt><dd>{port.year||'Unknown'}</dd><dt>Architecture</dt><dd>{display(port.architectures)}</dd><dt>Requirements</dt><dd>{display(port.requirements)}</dd><dt>Runtime</dt><dd>{display(port.runtimes)}</dd><dt>Genre</dt><dd>{display(port.genres)}</dd><dt>Source checked</dt><dd>{port.verifiedAt?.slice(0,10)||'Unknown'}</dd><dt>Last upstream update</dt><dd>{port.updated||'Unknown'}</dd></dl>{isPM?<p><a href="https://portmaster.games/installation/installing-ports/">Official installation guide ↗</a> · Consult the game page for legally acquired original files.</p>:<p>No verified installation guide or authorized game download is provided here.</p>}</section>
+<section class="panel"><h2>Compatibility evidence</h2><p>No reviewed device and firmware test is available. Provider release status does not imply compatibility with your device.</p><a href={issue}>Submit a compatibility report ↗</a></section>
 </Base>
