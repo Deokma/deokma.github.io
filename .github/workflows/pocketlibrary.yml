@@ -16,7 +16,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
@@ -33,6 +33,7 @@ jobs:
           path: |
             pocketlibrary/data/snapshot.json
             pocketlibrary/data/wikidata-snapshot.json
+            pocketlibrary/public/artwork
           key: pocketlibrary-v1-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: pocketlibrary-v1-
       - name: Validate provider parser
@@ -46,6 +47,10 @@ jobs:
         if: github.event_name != 'pull_request'
         working-directory: pocketlibrary
         run: python scripts/sync_wikidata.py
+      - name: Fetch reviewed artwork
+        if: github.event_name != 'pull_request'
+        working-directory: pocketlibrary
+        run: python scripts/sync_artwork.py
       - name: Install frontend dependencies
         working-directory: pocketlibrary
         run: npm install --no-audit --no-fund
@@ -76,6 +81,7 @@ jobs:
           path: |
             pocketlibrary/data/snapshot.json
             pocketlibrary/data/wikidata-snapshot.json
+            pocketlibrary/public/artwork
           key: pocketlibrary-v1-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Upload catalog preview
         uses: actions/upload-artifact@v4
@@ -105,7 +111,7 @@ jobs:
   deploy:
     if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request' && vars.POCKETLIBRARY_DEPLOY == 'true'
     needs: build
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       pages: write
       id-token: write
