@@ -40,7 +40,7 @@ export default function Catalog({records,devices,base,reports}:Props){
     setGenre(params.get('genre')||'');
     setProvider(params.get('provider')||'');setKind(params.get('kind')||'');setPlatform(params.get('platform')||'');setDevelopment(params.get('development')||'');
     setReady(params.get('ready')||'');
-    setStatus(['verified','reported','limited','untested'].includes(params.get('status')||'')?params.get('status')!:'all');
+    setStatus(['verified','reported','playable','limited','untested'].includes(params.get('status')||'')?params.get('status')!:'all');
     setSort(['az','updated'].includes(params.get('sort')||'')?params.get('sort')!:'relevance');
     setOnlyFav(params.get('favorites')==='1');
     setFavorites(Array.isArray(p.favorites)?p.favorites.filter(x=>typeof x==='string'):[]);
@@ -71,7 +71,7 @@ export default function Catalog({records,devices,base,reports}:Props){
   const empty={status:'untested' as const,reports:0,verified:false};
   const filtered=useMemo(()=>{
     const initial=query.trim()?search.search(query.trim(),{prefix:true,fuzzy:0.2,boost:{title:4}}).map(x=>byId.get(String(x.id))!).filter(Boolean):records;
-    const out=initial.filter(r=>(!genre||r.genres.includes(genre))&&(!provider||r.provider===provider)&&(!kind||r.kind===kind)&&(!platform||r.platform===platform)&&(!development||r.development===development)&&(!ready||(ready==='yes'?r.ready===true:ready==='no'?r.ready===false:r.ready===null))&&(status==='all'||(status==='verified'&&evidence.get(r.id)?.verified===true&&['perfect','playable'].includes(evidence.get(r.id)!.status))||(status==='reported'&&(evidence.get(r.id)?.reports||0)>0)||(status==='limited'&&evidence.get(r.id)?.status==='limited')||(status==='untested'&&(!evidence.has(r.id)||evidence.get(r.id)?.status==='untested')))&&(!onlyFav||favorites.includes(r.id)));
+    const out=initial.filter(r=>(!genre||r.genres.includes(genre))&&(!provider||r.provider===provider)&&(!kind||r.kind===kind)&&(!platform||r.platform===platform)&&(!development||r.development===development)&&(!ready||(ready==='yes'?r.ready===true:ready==='no'?r.ready===false:r.ready===null))&&(status==='all'||(status==='verified'&&evidence.get(r.id)?.verified===true&&['perfect','playable'].includes(evidence.get(r.id)!.status))||(status==='reported'&&(evidence.get(r.id)?.reports||0)>0)||(status==='playable'&&['perfect','playable'].includes(evidence.get(r.id)?.status||''))||(status==='limited'&&evidence.get(r.id)?.status==='limited')||(status==='untested'&&(!evidence.has(r.id)||evidence.get(r.id)?.status==='untested')))&&(!onlyFav||favorites.includes(r.id)));
     if(sort==='updated')out.sort((a,b)=>(b.updated||'').localeCompare(a.updated||'')||a.title.localeCompare(b.title));
     else if(sort==='az'||!query.trim())out.sort((a,b)=>a.title.localeCompare(b.title));
     return out;
@@ -93,7 +93,7 @@ export default function Catalog({records,devices,base,reports}:Props){
       <label>Launch method<select value={kind} onChange={e=>setKind(e.target.value)}><option value="">All methods</option>{Object.entries(launchLabels).map(([id,label])=><option key={id} value={id}>{label}</option>)}</select></label>
       <label>Original platform<select value={platform} onChange={e=>setPlatform(e.target.value)}><option value="">All platforms</option>{platforms.map(p=><option key={p}>{p}</option>)}</select></label>
       <label>Development<select value={development} onChange={e=>setDevelopment(e.target.value)}><option value="">Any status</option><option value="available">Listed available</option><option value="early-access">Early access</option><option value="in-development">In development</option><option value="announced">Announced</option><option value="unknown">Status not specified</option></select></label>
-      <label>Compatibility<select value={status} onChange={e=>setStatus(e.target.value)}><option value="all">All listings</option><option value="verified">Developer-verified playable</option><option value="reported">Has a report</option><option value="limited">Limited</option><option value="untested">Untested</option></select></label>
+      <label>Compatibility<select value={status} onChange={e=>setStatus(e.target.value)}><option value="all">All listings</option><option value="verified">Developer-verified playable</option><option value="reported">Has a report</option><option value="playable">Reported playable</option><option value="limited">Limited</option><option value="untested">Untested</option></select></label>
       <label>Genre<select value={genre} onChange={e=>setGenre(e.target.value)}><option value="">All genres</option>{genres.map(g=><option value={g} key={g}>{selectLabel(g)}</option>)}</select></label>
       <label>Original files / setup<select value={ready} onChange={e=>setReady(e.target.value)}><option value="">Any</option><option value="yes">Ready to run</option><option value="no">Additional setup</option><option value="unknown">Unknown</option></select></label>
       <button className={'filter-button '+(onlyFav?'active':'')} onClick={()=>setOnlyFav(!onlyFav)} aria-pressed={onlyFav}><Heart size={16}/> Favorites ({favorites.length})</button>
