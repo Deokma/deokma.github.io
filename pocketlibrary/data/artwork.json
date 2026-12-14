@@ -16,5 +16,14 @@
     "license": "GPL-2.0-or-later",
     "licenseUrl": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html",
     "extension": "png"
+  },
+  {
+    "id": "pm-supertuxkart.zip",
+    "title": "SuperTuxKart",
+    "file": "SuperTuxKart 0.8 screenshot.jpg",
+    "author": "SuperTuxKart development team",
+    "license": "GPL-3.0-or-later / CC BY-SA 3.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:SuperTuxKart_0.8_screenshot.jpg",
+    "extension": "jpg"
   }
 ]
