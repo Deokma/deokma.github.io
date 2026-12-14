@@ -1,0 +1,6 @@
+dist/
+.astro/
+node_modules/
+__pycache__/
+data/snapshot.json
+data/generated/
