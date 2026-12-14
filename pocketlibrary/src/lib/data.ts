@@ -4,6 +4,7 @@ import seed from '../../data/seed.json';
 import devices from '../../data/devices.json';
 import oldbits from '../../data/oldbits-curated.json';
 import scumm from '../../data/scummvm-curated.json';
+import {indexRelated} from './related';
 export type Development = 'available' | 'early-access' | 'in-development' | 'announced' | 'unknown';
 export type Port = {
   id:string; title:string; provider:string; kind:string; genres:string[];
@@ -38,3 +39,5 @@ for(const p of db.ports){
 export {devices};
 export const base=import.meta.env.BASE_URL.replace(/\/?$/,'/');
 export const link=(route='')=>base+route;
+
+export const relatedFor=indexRelated(db.ports);
