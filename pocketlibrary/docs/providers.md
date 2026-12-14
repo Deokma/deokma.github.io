@@ -29,3 +29,9 @@ https://www.scummvm.org/games/ — eleven manually curated freeware games, linke
 Not integrated: automated access and data reuse could not be verified. The application does not link to unauthorized ROM downloads. Open structured metadata is used instead.
 
 Expanded Wikidata platform mapping: PlayStation Q10677, PSP Q170325, Nintendo 64 Q184839 and Dreamcast Q184198, checked against their Wikidata entity pages. Core suggestions link to official Libretro docs and are not per-device test results.
+
+## Independent GitHub projects
+Manually reviewed project READMEs: https://github.com/TechProGabe/OpenCrossing-Anbernic, https://github.com/kirklandsig/halo-ce-anbernic-rg35xx, https://github.com/YOZH3G/SRHD_FPC_Anbernic. These require legitimately acquired original game data. No game files or binaries are mirrored. Project status and device claims are kept separate. Performance observations in compatibility.json link to the original report, including the OpenCrossing v0.4.0 release notes and Halo README's scene-specific results. The actual test dates are not known.
+
+## Reviewed images
+OpenTTD screenshot: https://commons.wikimedia.org/wiki/File:Openttd_ulysse.png (Ulyssedu45, CC BY-SA 3.0). SuperTux screenshot: https://commons.wikimedia.org/wiki/File:SuperTux_0.4.0.png (SuperTux Development Team / WikiPrisma, GPL-2.0-or-later). The build fetches the originals, not commercial game covers. Images are credited on detail pages and displayed as screenshots, not cover art.
