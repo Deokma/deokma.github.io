@@ -258,6 +258,7 @@
 @keyframes scrin{ from{ opacity:0; transform:translateX(2cqw); } }
 .cover{ display:block; width:100%; height:auto; aspect-ratio:460/215; object-fit:cover; border-radius:1cqw; margin-bottom:1.4cqw;
   box-shadow:0 0 0 1px rgba(255,255,255,.16), 0 1.5cqw 3cqw rgba(0,0,0,.4); }
+.cover.portrait{ object-fit:contain; background:radial-gradient(ellipse at center,#20375d,#0b1430); }
 .cover.gen{ display:flex; align-items:center; gap:2.4cqw; padding:0 3cqw; color:var(--cink);
   background:linear-gradient(135deg, var(--c1), var(--c2)); }
 .cover.gen svg{ flex:0 0 auto; width:13cqw; height:13cqw; }

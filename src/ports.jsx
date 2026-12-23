@@ -36,7 +36,7 @@ const ART = {
 
 function Cover({ p }) {
   if (p.cover) {
-    return <img className="cover" src={p.cover.src} alt={p.cover.alt} width={p.cover.w} height={p.cover.h} decoding="async" />;
+    return <img className={"cover" + (p.cover.fit === "contain" ? " portrait" : "")} src={p.cover.src} alt={p.cover.alt} width={p.cover.w} height={p.cover.h} decoding="async" />;
   }
   return (
     <div className="cover gen" role="img" aria-label={p.title + " (generated cover)"}
@@ -97,14 +97,14 @@ function Handheld({ sel, onSelect, onOpen }) {
                       <button type="button" className={i === sel ? "on" : ""} aria-pressed={i === sel}
                         tabIndex={i === sel ? 0 : -1}
                         onClick={() => (i === sel ? onOpen() : onSelect(i))}>
-                        <span className={"dot " + x.status} aria-hidden="true"></span>{x.title}
+                        <span className={"dot " + x.status} aria-hidden="true"></span>{x.shortTitle || x.title}
                       </button>
                     </li>
                   ))}
                 </ul>
                 <div className="scr-detail" key={p.id}>
                   <Cover p={p} />
-                  <b className="scr-t">{p.title}</b>
+                  <b className="scr-t">{p.shortTitle || p.title}</b>
                   <span className="scr-m">{gameLine(p.game)}</span>
                   <span className="scr-m">{[p.game.genre, p.game.engine].filter(Boolean).join(" · ")}</span>
                   <span className={"scr-s " + p.status}>{p.statusLabel}</span>

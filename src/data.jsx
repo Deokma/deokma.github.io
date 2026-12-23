@@ -542,4 +542,29 @@ export const PORTS = [
     links: [{ label: "Source & project notes", href: "https://github.com/Deokma/SonicDXRecomp" }],
     credit: "Sonic Adventure DX and its cover art belong to SEGA. The port is based on gekko-recomp by Producdevity. No ROM or game data is distributed; bring your own legally obtained game copy.",
   },
+
+  {
+    id: "harrypotter", status: "wip", statusLabel: "porting",
+    title: "Harry Potter and the Philosopher’s Stone (PS2)", shortTitle: "Harry Potter (PS2)", file: "harrypotter",
+    game: { dev: "Warthog Games", year: "2003", genre: "3D action-adventure", engine: "PS2 recompile" },
+    device: "Anbernic RG40XX H · 640×480 · 1 GB RAM · Knulli",
+    cover: { src: "/assets/img/port-harrypotter-cover.webp", w: 400, h: 575, fit: "contain",
+             alt: "European PlayStation 2 box art for Harry Potter and the Philosopher’s Stone" },
+    tagline: "A native ARM64 recompile of the 2003 PlayStation 2 game for Linux handhelds.",
+    about: [
+      "The prototype translates PlayStation 2 game code ahead of time to C++ and runs it with a native runtime on ARM64, rather than a CPU emulator.",
+      "Early device tests on the RG40XX H reached the opening and first playable room, with loading and saving working. Performance and audio still need work; the full game has not been verified.",
+    ],
+    features: [
+      "Static recompilation of the PS2 R5900 game code with a native ARM64 runtime",
+      "OpenGL ES renderer for the Mali-G31 GPU",
+      "Early real-device gameplay, loading and saving tested",
+    ],
+    soon: "Work in progress: a fresh clone cannot yet build the full port without locally generated code and runtime patches.",
+    links: [
+      { label: "Source & project notes", href: "https://github.com/Deokma/harry-potter-ps2-linux-port" },
+      { label: "PS2 box cover archive", href: "https://github.com/xlenore/ps2-covers/blob/main/covers/default/SLES-52055.jpg" },
+    ],
+    credit: "Harry Potter and related artwork belong to their respective rights holders, including Warner Bros. and Electronic Arts. Unofficial fan project; no disc image or game files included.",
+  },
 ];
