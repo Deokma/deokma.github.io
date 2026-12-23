@@ -426,7 +426,7 @@ export const WORKSHOP = [
 ];
 
 /* ── Handheld: PortMaster ports (separate page, /ports/) ──────────────────
-   Games I get running on Linux handhelds through PortMaster (portmaster.games).
+   PortMaster ports and native recompilation experiments.
    The games themselves are never included; players bring their own copy.
    Everlasting Summer facts come from github.com/Deokma/portmaster-everlasting-summer.
    Graveyard Keeper and Tiny Bunny have no public repo yet: only the game facts are
@@ -517,5 +517,26 @@ export const PORTS = [
     soon: "Work in progress: notes and an install guide will follow when it's playable.",
     links: [{ label: "PortMaster", href: "https://portmaster.games/" }],
     credit: "Tiny Bunny belongs to Saikono. The game is not included.",
+  },
+  {
+    id: "sonicdx", status: "wip", statusLabel: "experimental",
+    title: "Sonic Adventure DX", file: "sonicdx",
+    game: { dev: "Sonic Team", year: "2003", genre: "3D platformer", engine: "GameCube recompile" },
+    device: "Anbernic RG40XX H · 640×480 · 1 GB RAM · muOS",
+    art: { from: "#1145a0", to: "#10203f", ink: "#ffd85f", glyph: "sonic" },
+    tagline: "An experimental native ARM64 recompile of the GameCube release for Linux handhelds.",
+    about: [
+      "The port translates GameCube game code to run on ARM64 and uses a native Linux runtime rather than a full console emulator.",
+      "Tested on a real RG40XX H running muOS: the game reached and passed Chaos 0, then reached the pool area in Station Square. The full game has not been verified.",
+    ],
+    features: [
+      "Native ARM64 Linux build for the H700 handheld",
+      "Real-device gameplay tested through the opening boss and into Station Square",
+      "Performance statistics and debug logs for troubleshooting",
+      "Known issues: subtitles and the in-game pause menu in the pool area are not visible",
+    ],
+    soon: "Experimental preview: expect rendering issues and consult the repository for preparation instructions.",
+    links: [{ label: "Source & project notes", href: "https://github.com/Deokma/SonicDXRecomp" }],
+    credit: "Sonic Adventure DX belongs to SEGA. The port is based on gekko-recomp by Producdevity. No ROM or game data is distributed; bring your own legally obtained game copy.",
   },
 ];

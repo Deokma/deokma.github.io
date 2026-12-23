@@ -18,6 +18,12 @@ const ART = {
       <path d="M50 12v8m0 0 3 3h-6zM47 23h6v7h-6z" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
     </svg>
   ),
+  sonic: (
+    <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+      <circle cx="40" cy="27" r="15" fill="none" stroke="currentColor" strokeWidth="5" />
+      <path d="M9 29h14M5 38h21M14 47h19M27 54h24" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
+    </svg>
+  ),
   bunny: (
     <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
       <path d="M24 30c-5-8-7-20-3-24s9 6 9 18M40 30c5-8 7-20 3-24s-9 6-9 18" fill="currentColor" opacity=".16" stroke="currentColor" strokeWidth="2.5" strokeLinejoin="round" />
@@ -248,9 +254,9 @@ export default function Ports() {
       <Nav active="ports" place="handheld" />
       <main id="content" tabIndex={-1}>
         <header className="desk-hero wrap">
-          <p className="ey">portmaster ports_</p>
+          <p className="ey">handheld ports_</p>
           <h1>the <span className="cur">handheld</span></h1>
-          <p className="lede">PC games I get running on Linux handhelds through <a href="https://portmaster.games/" target="_blank" rel="noopener noreferrer">PortMaster</a>. You bring your own copy of the game; the port makes it fit a small screen and a gamepad. Pick a port with the D-pad and press A for its manual.</p>
+          <p className="lede">Games I get running on Linux handhelds, from <a href="https://portmaster.games/" target="_blank" rel="noopener noreferrer">PortMaster</a> ports to native recompilation experiments. You bring your own copy of the game; the port makes it fit a small screen and a gamepad. Pick a port with the D-pad and press A for its manual.</p>
         </header>
         <div className="desk scene" ref={scene}>
           <div className="desk-glow layer" style={layer(2)} aria-hidden="true"></div>

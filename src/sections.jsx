@@ -131,7 +131,7 @@ export function ProjectsSection({ onOpen }) {
             <span className="portal-scene hand" aria-hidden="true"><i className="mini-hh"></i></span>
             <span className="portal-t">
               <b>~/handheld</b>
-              <span>PortMaster ports: PC games on Linux handhelds, like Everlasting Summer.</span>
+              <span>Linux handheld ports and native recompilation experiments, like Everlasting Summer and Sonic Adventure DX.</span>
             </span>
             <span className="open" aria-hidden="true">go ›</span>
           </a>
