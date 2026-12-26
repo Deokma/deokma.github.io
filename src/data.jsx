@@ -518,7 +518,7 @@ export const PORTS = [
       "Tiny Bunny (Зайчик) is a horror visual novel by Saikono. The port runs the opening on a real RG40XX H with muOS. The full game and recent animation fixes have not been verified yet.",
     ],
     soon: "Preview release: add your own legally obtained game files. Recent animation and rendering fixes still need further gameplay testing.",
-    links: [{ label: "Source & install guide", href: "https://github.com/Deokma/TinyBunnyPort" }, { label: "PortMaster", href: "https://portmaster.games/" }],
+    links: [{ label: "Download preview port", href: "https://github.com/Deokma/TinyBunnyPort/releases/tag/v0.3.1-preview" }, { label: "Source & install guide", href: "https://github.com/Deokma/TinyBunnyPort" }, { label: "PortMaster", href: "https://portmaster.games/" }],
     credit: "Tiny Bunny and its cover art belong to Saikono. The game is not included.",
   },
   {
