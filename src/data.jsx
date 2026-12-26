@@ -522,7 +522,7 @@ export const PORTS = [
     credit: "Tiny Bunny and its cover art belong to Saikono. The game is not included.",
   },
   {
-    id: "sonicdx", status: "wip", statusLabel: "porting",
+    id: "sonicdx", status: "go", statusLabel: "ported",
     title: "Sonic Adventure DX", file: "sonicdx",
     game: { dev: "Sonic Team", year: "2003", genre: "3D platformer", engine: "GameCube recompile" },
     device: "Anbernic RG40XX H · 640×480 · 1 GB RAM · muOS",
@@ -531,15 +531,15 @@ export const PORTS = [
     tagline: "An experimental native ARM64 recompile of the GameCube release for Linux handhelds.",
     about: [
       "The port translates GameCube game code to run on ARM64 and uses a native Linux runtime rather than a full console emulator.",
-      "Tested on a real RG40XX H running muOS: the game reached and passed Chaos 0, then reached the pool area in Station Square. The full game has not been verified.",
+      "Tested on a real RG40XX H running muOS: the game reached and passed Chaos 0, then reached the pool area in Station Square. The R16 build has been reported working on the device; full-game playback has not yet been verified.",
     ],
     features: [
       "Native ARM64 Linux build for the H700 handheld",
       "Real-device gameplay tested through the opening boss and into Station Square",
       "Performance statistics and debug logs for troubleshooting",
-      "Known issues: subtitles and the in-game pause menu in the pool area are not visible",
+      "R16 includes text-rendering and performance fixes; further gameplay verification is pending",
     ],
-    soon: "Experimental preview: expect rendering issues and consult the repository for preparation instructions.",
+    soon: "Native port available: consult the repository for setup instructions and bring your own game files. Full-game compatibility and performance remain under test.",
     links: [{ label: "Source & project notes", href: "https://github.com/Deokma/SonicDXRecomp" }],
     credit: "Sonic Adventure DX and its cover art belong to SEGA. The port is based on gekko-recomp by Producdevity. No ROM or game data is distributed; bring your own legally obtained game copy.",
   },
