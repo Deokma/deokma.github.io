@@ -429,7 +429,7 @@ export const WORKSHOP = [
    PortMaster ports and native recompilation experiments.
    The games themselves are never included; players bring their own copy.
    Everlasting Summer facts come from github.com/Deokma/portmaster-everlasting-summer.
-   Graveyard Keeper and Tiny Bunny have no public repo yet: only the game facts are
+   Graveyard Keeper has no public repo yet: only the game facts are
    filled in; add device, notes and links here when they are published. */
 const ES_REPO = "https://github.com/Deokma/portmaster-everlasting-summer";
 
@@ -518,7 +518,7 @@ export const PORTS = [
       "Tiny Bunny (Зайчик) is a horror visual novel by Saikono. The port runs the opening on a real RG40XX H with muOS. The full game and recent animation fixes have not been verified yet.",
     ],
     soon: "Preview release: add your own legally obtained game files. Recent animation and rendering fixes still need further gameplay testing.",
-    links: [{ label: "PortMaster", href: "https://portmaster.games/" }],
+    links: [{ label: "Source & install guide", href: "https://github.com/Deokma/TinyBunnyPort" }, { label: "PortMaster", href: "https://portmaster.games/" }],
     credit: "Tiny Bunny and its cover art belong to Saikono. The game is not included.",
   },
   {
